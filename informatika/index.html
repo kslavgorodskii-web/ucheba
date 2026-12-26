@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<title>Информатика: подготовка к экзамену</title>
+<style>
+:root{--bg:#f5f5f7;--glass:rgba(245,245,247,.72);--bar:rgba(255,255,255,.7);--card:#fff;--fill:#ececf0;--ink:#1d1d1f;--mut:#66666b;--line:#dcdce1;--acc:#0066cc;--accs:#e8f2fd;--ok:#1b7a35;--oks:#e3f6e8;--warn:#8a5200;--warns:#fff3dc;--bad:#c9221a;--bads:#fdeae9;--btn:#0071e3;
+--r1:#fa2d55;--r2:#2fbf55;--r3:#0a9bf5;--ns:55%;--nl:42%;--tl:93%;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+--font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.5,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--glass:rgba(0,0,0,.7);--bar:rgba(44,44,46,.72);--card:#1c1c1e;--fill:#2c2c2e;--ink:#f5f5f7;--mut:#a1a1a6;--line:#38383a;--acc:#4da3ff;--accs:#10263d;--ok:#4cd96b;--oks:#12301a;--warn:#ffc65c;--warns:#33270f;--bad:#ff7a72;--bads:#3b1715;--ns:70%;--nl:62%;--tl:17%;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding:70px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body.noscroll{overflow:hidden}
+[hidden]{display:none!important}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}svg.i.f{fill:currentColor;stroke:none}
+h1,h2,h3{letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:34px;line-height:1.12;margin:0;font-weight:700}h2{font-size:30px;line-height:1.15;margin:26px 0 14px;font-weight:700}h3{font-size:20px;margin:26px 0 10px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+
+/* кнопки и поля */
+button{font:inherit;font-size:15px;font-weight:500;letter-spacing:inherit;border:0;background:var(--fill);color:var(--ink);border-radius:999px;padding:9px 17px;cursor:pointer;white-space:nowrap;transition:transform .35s var(--spring),background-color .25s,color .25s,opacity .25s,box-shadow .25s}
+button:active:not(:disabled){transform:scale(.955);transition-duration:.1s}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(.97)}}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--btn) 55%,transparent);outline-offset:2px}
+button.on,button.pri{background:var(--btn);color:#fff}button.okb.on{background:var(--oks);color:var(--ok)}
+.gbtn{font-size:17px;font-weight:600;background:var(--btn);color:#fff;padding:14px 24px;width:100%;min-height:52px;white-space:normal}
+.gbtn:disabled{background:var(--fill);color:var(--mut);cursor:not-allowed}.gbtn.red{background:#d42a22}.gbtn.ghost2{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+input,select{font:inherit;font-size:17px;background:var(--fill);color:var(--ink);border:0;border-radius:12px;padding:10px 13px;max-width:100%;transition:box-shadow .25s,background-color .25s}
+select{flex:1;min-width:180px}input.s{width:100%}
+
+/* каркас */
+.app{max-width:680px;margin:0 auto;padding:0 18px 130px}
+.top{position:sticky;top:0;z-index:6;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);display:flex;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;margin:0 -18px 14px}
+.top b{flex:1;font-weight:600;font-size:17px}
+.chip{display:flex;align-items:center;gap:5px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;background:none;padding:0}.chip svg{font-size:18px}#chS svg{color:#ff7a1a}#chX svg{color:#f5b301}#chM{font-size:22px;padding:6px;margin:-6px;color:var(--mut)}#chM svg{font-size:22px}
+nav.bot{position:fixed;z-index:7;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100% - 24px));background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:999px;padding:5px;box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 0 0 .5px color-mix(in srgb,var(--ink) 14%,transparent)}
+.bot>div{display:flex;position:relative}
+.bot .pill{position:absolute;inset:0 auto 0 0;width:20%;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);transition:transform .5s var(--spring)}
+.bot button{flex:1;min-width:0;position:relative;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;font-size:10.5px;font-weight:500;filter:none!important}
+.bot button svg{font-size:24px;transition:transform .45s var(--spring)}.bot button.on{color:var(--acc);background:none}.bot button.on svg{transform:translateY(-1px) scale(1.08)}
+
+.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;min-width:0;box-shadow:var(--shadow)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sb{justify-content:space-between}.c{justify-content:center;text-align:center}.center{text-align:center}.wide{margin:12px 0}
+.bar{height:6px;background:var(--fill);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--btn);border-radius:9px}
+em{font-style:normal}
+.big{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* главная */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 18px}.hello h1{overflow-wrap:anywhere}.hello .sub{margin:4px 0 0}
+.pf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.pf label{font-size:13px;color:var(--mut);display:grid;gap:5px;min-width:0}.pf input,.pf select{width:100%;min-width:0}
+.rings{display:flex;align-items:center;gap:26px;padding:22px}.rings svg{width:148px;flex:none;transform:rotate(-90deg)}
+.ring{fill:none;stroke-linecap:round;stroke-dasharray:100 200}.track{fill:none;opacity:.17}
+.leg{display:grid;gap:12px;flex:1;min-width:0}.leg div{display:grid;gap:0}.leg small{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:7px}.leg small::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}.leg b{font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.leg b span{font-size:15px;font-weight:500;color:var(--mut)}
+.note{margin:-2px 4px 14px;text-align:center}
+.unit{--hh:hsl(var(--h) var(--ns) var(--nl));padding:18px}
+.uh{display:flex;align-items:center;gap:13px}.uh>div{flex:1;min-width:0}.uh small{display:block;color:var(--mut);font-size:13px}.uh b{font-size:18px;line-height:1.22;font-weight:600;display:block;letter-spacing:-.015em}
+.ui{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:hsl(var(--h) 60% var(--tl))}
+.gh{font-size:14px;padding:7px 13px}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 16px}.nw{display:grid;justify-items:center;gap:7px}.nw small{color:var(--mut);font-size:13px}
+.node{position:relative;width:76px;height:76px;padding:0;background:none;display:grid;place-items:center;color:var(--hh);filter:none!important}
+.node>svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}.node .g{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--h) 60% var(--tl));transition:transform .4s var(--spring)}.node .g svg{font-size:25px}
+@media(hover:hover){.node:hover .g{transform:scale(1.07)}}
+.node.next .g{background:var(--btn);color:#fff;animation:breathe 2.6s ease-in-out infinite}
+.ubar{height:4px;background:var(--fill);border-radius:9px;overflow:hidden}.ubar i{display:block;height:100%;background:var(--hh);border-radius:9px}
+
+/* раскрывающиеся списки */
+details.card{padding:0;overflow:clip;interpolate-size:allow-keywords}
+details>summary{cursor:pointer;padding:15px 16px;font-weight:500;list-style:none;display:flex;gap:12px;align-items:flex-start;transition:background-color .2s}details>summary>span:nth-child(2){flex:1}
+details>summary::-webkit-details-marker{display:none}details>summary:active{background:var(--fill)}
+details>summary::after{content:"";flex:none;width:8px;height:8px;margin:6px 4px 0 auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .4s var(--spring)}details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+details::details-content{height:0;overflow:clip;transition:height .45s var(--out),content-visibility .45s allow-discrete}details[open]::details-content{height:auto}
+details[open]>.in{animation:rise .5s var(--out)}
+.in{padding:0 16px 16px}.in details.card{background:var(--bg);box-shadow:none}
+.num{font-size:13px;line-height:1.5;background:var(--fill);color:var(--mut);border-radius:999px;padding:2px 9px;flex:none;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s}.num:empty{display:none}.done>summary .num{background:var(--oks);color:var(--ok)}
+.short{background:var(--accs);padding:13px 15px;border-radius:14px;margin:6px 0 12px}.short>.lbl{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:2px}
+.ans ul,.ans ol{margin:6px 0;padding-left:22px}.ans li{margin:4px 0}.ans p{margin:8px 0}.ans h4{margin:16px 0 4px;font-size:17px;font-weight:600}.ans a{color:var(--acc)}
+.ext{background:var(--warns);border-radius:12px;padding:10px 13px;margin:8px 0;font-size:15.5px}.ext::before{content:"Не из лекций: ";color:var(--warn);font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}th{font-weight:600;color:var(--mut)}
+pre{font-family:var(--mono);font-size:13px;letter-spacing:0;background:var(--fill);border-radius:12px;padding:13px;overflow-x:auto;margin:10px 0}.src{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* урок */
+.lesson{--pad:max(20px,calc(50% - 300px));position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.lh{display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) var(--pad) 8px}.x{width:34px;height:34px;padding:0;font-size:15px;color:var(--mut);flex:none}
+.pbar{flex:1;height:8px;background:var(--fill);border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--btn);border-radius:9px}
+.hh{font-weight:600;font-variant-numeric:tabular-nums}.hh.hit{animation:shake .45s}
+.lbody{flex:1;overflow:auto;padding:14px var(--pad) 24px;animation:push .5s var(--out)}.lname{color:var(--mut);font-size:14px;margin-bottom:18px}
+.lq{font-size:15px;color:var(--mut);margin:6px 0}.lp{font-size:26px;line-height:1.22;margin:4px 0 22px;letter-spacing:-.02em}
+.lcard{background:var(--card);border-radius:24px;padding:28px 24px;margin-top:12px;box-shadow:var(--shadow);animation:pop .6s var(--spring) both}.lcard b{font-size:26px;line-height:1.2;letter-spacing:-.02em;display:block;margin-bottom:10px}.lcard p{font-size:19px;margin:0}
+.opts{display:grid;gap:10px}
+.opt,.tile,.mt{background:var(--card);box-shadow:var(--shadow),inset 0 0 0 0 var(--btn);font-weight:400;white-space:normal;color:var(--ink)}
+.opt,.tile{display:flex;gap:13px;align-items:center;text-align:left;width:100%;border-radius:16px;padding:15px 16px;font-size:17px;line-height:1.35}
+.opt:active:not(:disabled),.tile:active:not(:disabled){transform:scale(.98)}
+.opts .opt,.mcols .tile{animation:rise .5s var(--out) backwards}.opts .opt:nth-child(2),.tile:nth-child(2){animation-delay:.05s}.opts .opt:nth-child(3),.tile:nth-child(3){animation-delay:.1s}.opts .opt:nth-child(4),.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--mut);transition:background-color .25s,color .25s}
+.opt.sel,.tile.sel,.mt.sel{box-shadow:inset 0 0 0 2px var(--btn);background:var(--accs)}.opt.sel .k{background:var(--btn);color:#fff}
+.opts .opt.good,.mcols .tile.ok{box-shadow:inset 0 0 0 2px var(--ok);background:var(--oks);animation:yes .5s var(--spring)}.opt.good .k{background:var(--ok);color:var(--card)}
+.opts .opt.no,.mcols .tile.no{box-shadow:inset 0 0 0 2px var(--bad);background:var(--bads);animation:shake .45s}.opt.no .k{background:var(--bad);color:var(--card)}
+.tile.ok{opacity:.45}.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcols>div{display:grid;gap:10px;align-content:start}.tile{font-size:15px;padding:13px}
+.lin{width:100%;font-size:26px;padding:17px 18px;border-radius:16px;font-family:var(--mono);letter-spacing:0;background:var(--card)}.lin.okin{box-shadow:inset 0 0 0 2px var(--ok);background:var(--oks);animation:yes .5s var(--spring)}.lin.noin{box-shadow:inset 0 0 0 2px var(--bad);background:var(--bads);animation:shake .45s}
+.lf{padding:16px var(--pad) calc(20px + env(safe-area-inset-bottom))}.lf.col{display:grid;gap:10px}
+.lf.good,.lf.bad{border-radius:26px 26px 0 0;animation:sheet .5s var(--out)}.lf.good{background:var(--oks)}.lf.bad{background:var(--bads)}
+.fbm{margin-bottom:14px;font-size:16px;display:flex;gap:13px;align-items:flex-start}.fbm .t>b{font-size:21px;line-height:1.35;display:block;letter-spacing:-.02em}.lf.good .t>b,.lf.good .ic{color:var(--ok)}.lf.bad .t>b,.lf.bad .ic{color:var(--bad)}
+.ic svg{width:30px;height:30px;stroke-width:2}.ic circle{stroke-dasharray:60;animation:draw60 .5s var(--out)}.ic path{stroke-dasharray:24;animation:draw24 .4s .18s var(--out) backwards}
+.hint{color:var(--mut);font-size:14.5px}
+.res{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:12px}.res>*{animation:rise .6s var(--out) backwards}.res>:nth-child(2){animation-delay:.12s}.res>:nth-child(3){animation-delay:.2s}.res>:nth-child(4){animation-delay:.3s}.res>:nth-child(5){animation-delay:.4s}
+.big-e{font-size:84px;line-height:1.1}.res>.big-e{animation:pop .8s var(--spring) backwards}
+.stars{display:flex;gap:6px;color:var(--line);font-size:42px;line-height:1}.stars .on{color:#f5b301;animation:star .65s var(--spring) backwards}.stars .on:nth-child(1){animation-delay:.35s}.stars .on:nth-child(2){animation-delay:.5s}.stars .on:nth-child(3){animation-delay:.65s}
+.rs{display:flex;gap:10px;margin:10px 0}.rs div{background:var(--card);box-shadow:var(--shadow);border-radius:18px;padding:13px 19px;font-size:13px;color:var(--mut)}.rs b{display:block;font-size:25px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;z-index:3;animation:fade .25s}.mc{background:var(--card);width:min(350px,100%);border-radius:28px;padding:24px;display:grid;gap:10px;text-align:center;animation:pop .45s var(--spring)}.mc h3{margin:0}.mc p{margin:0 0 8px;color:var(--mut);font-size:15px}
+.cf{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:fall 2.8s cubic-bezier(.3,.2,.6,1) forwards;pointer-events:none}
+.ghost,.ghost *{animation:none!important;pointer-events:none!important}
+
+/* карточки и подбор */
+.fcw{perspective:1400px;margin:18px 0;will-change:transform}.fc{position:relative;height:320px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .7s var(--out);user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:28px}.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--card);box-shadow:var(--shadow);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:44px 26px 26px;font-size:28px;font-weight:600;line-height:1.22;letter-spacing:-.022em;overflow:auto}
+.face small{position:absolute;top:18px;left:0;right:0;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mut)}.face.back{transform:rotateY(180deg);font-weight:400;font-size:21px;line-height:1.38;letter-spacing:-.012em}.fc.long .face{font-size:22px}.fc.long .face.back{font-size:17px}
+.ctl{gap:12px;flex-wrap:nowrap}.ctl button{font-size:17px;font-weight:600;padding:14px 18px;flex:1;max-width:210px}.ctl [data-cact=star]{flex:none;width:54px;padding:14px 0;color:#d99a00}.ctl .no{background:var(--bads);color:var(--bad)}.ctl .yes{background:var(--oks);color:var(--ok)}.ctl+.sub{margin-top:14px;text-align:center}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.mt{min-height:98px;font-size:14px;line-height:1.3;border-radius:18px;padding:9px;overflow-wrap:anywhere;hyphens:auto}.mt.gone{visibility:hidden}.mt.no{animation:shake .45s;box-shadow:inset 0 0 0 2px var(--bad)}.mgrid.deal .mt{animation:pop .5s var(--spring) backwards;animation-delay:calc(var(--n)*30ms)}
+.seg{display:flex;position:relative;background:var(--fill);border-radius:999px;padding:3px;margin:18px 0}.seg .pill{position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .45s var(--spring)}.seg button{flex:1;padding:8px 4px;background:none;color:var(--ink);position:relative;filter:none!important}
+
+/* движение */
+.enter>*{animation:rise .6s var(--out) backwards}.enter>:nth-child(2){animation-delay:.05s}.enter>:nth-child(3){animation-delay:.1s}.enter>:nth-child(4){animation-delay:.15s}.enter>:nth-child(5){animation-delay:.2s}.enter>:nth-child(6){animation-delay:.25s}.enter>:nth-child(7){animation-delay:.3s}.enter>:nth-child(n+8){animation-delay:.35s}.enter>.units{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes push{from{opacity:0;transform:translateX(56px)}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+@keyframes star{from{opacity:0;transform:scale(0) rotate(-70deg)}}
+@keyframes sheet{from{transform:translateY(60%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes yes{40%{transform:scale(1.03)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes breathe{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--btn) 18%,transparent)}}
+@keyframes draw60{from{stroke-dashoffset:60}}@keyframes draw24{from{stroke-dashoffset:24}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot)) rotateX(720deg);opacity:.5}}
+@media(min-width:900px){.app{max-width:980px}#cards,#match,#bilety,#ref{max-width:680px;margin:0 auto}.units{display:grid;grid-template-columns:1fr 1fr;gap:16px}.units .unit{margin:0}.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}.lead .card{margin:0}.lead .rings svg{width:176px}.lead .side{display:flex;flex-direction:column;justify-content:center}h1{font-size:44px}h2{font-size:38px}}
+@media(max-width:480px){.pf{grid-template-columns:1fr}.rings{gap:18px;padding:18px}.rings svg{width:122px}.mgrid{gap:8px}.mt{font-size:13px}}
+@media(max-width:380px){.mgrid{grid-template-columns:1fr 1fr}.mt{min-height:68px}.bot button{font-size:9.8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../shared.css"></head><body>
+<div class="app">
+<header class="top"><nav class="subj" aria-label="Предмет"><a href="../informatika/" aria-current="page">Информатика</a><a href="../matan/">Матан</a></nav><span class="chip" id="chS" title="Серия дней"></span><span class="chip" id="chX" title="Очки опыта"></span><button class="chip" id="chM" aria-label="Звук"></button></header>
+<main>
+<section id="path"></section><section id="cards" hidden></section><section id="match" hidden></section>
+<section id="bilety" hidden></section>
+<section id="ref" hidden><div id="voprosy"></div><div id="zadachi" hidden></div><div id="shpora" hidden></div></section>
+</main>
+<nav class="bot" aria-label="Разделы"><div><i class="pill"></i>
+<button data-tab="path">Учиться</button><button data-tab="cards">Карточки</button><button data-tab="match">Подбор</button><button data-tab="bilety">Билеты</button><button data-tab="ref">Справочник</button></div></nav>
+<div class="lesson" id="lesson" hidden></div>
+</div>
+<script src="../shared.js"></script>
+<script>
+const Q=[];const SEC=['Информация и информатика','Измерение информации','Данные, числа, кодирование','ЭВМ: устройство и история','Системы счисления, логика, алгоритмы','Аппаратное обеспечение','Программное обеспечение','Память','Связь и коммуникации','Информационные системы'];
+function q(n,s,t,short,body,src){Q.push({n,s,t,short,body,src})}
+q(1,0,'Информатика и информация. Основные понятия и определения','Информатика — фундаментальная естественная наука о структуре и общих свойствах информации и о процессах её сбора, хранения, поиска, передачи, переработки и использования с помощью средств вычислительной и организационной техники.',`
+## Термин
+- фр. informatique = information (информация) + automatique (автоматизация)
+- синонимы: computer science, information science
+## Три направления
+- **Техническое** — передача, кодирование и приём информации
+- **Прикладное** — разработка компьютеров и создание программ
+- **Фундаментальное** — процессы возникновения, эволюции, извлечения и реализации ценной информации
+## Информация (лат. informatio — разъяснение, изложение)
+- сведения, передаваемые людьми устно, письменно или другим способом
+- с середины XX века — обмен сведениями между людьми и автоматами, сигналами в живой природе, передача признаков от клетки к клетке
+- сведения, уменьшающие неопределённость знания об окружающем мире
+## Этапы работы с информацией
+- поиск и сбор → обработка (систематизация) → анализ → кодификация → использование → хранение`,'Лекция 1');
+q(2,0,'Информационное общество. Отличительные черты','Информационное общество — общество, где главный продукт производства это информация и знания, а всё пронизано информационно-коммуникационными технологиями (ИКТ).',`
+## Черты отличия (учить все шесть)
+1. Главный продукт производства — информация и знания
+2. Растёт доля занятых в ИТ, коммуникациях и производстве информационных продуктов и услуг
+3. Сплошная информатизация на основе ИКТ (телефония, радио, ТВ, Интернет, электронные СМИ)
+4. Глобализация информационного пространства
+5. Электронная демократия, информационная экономика, электронное государство, цифровые и сетевые рынки
+6. Возрастает роль личности в управлении социальными и экономическими отношениями
+## Тенденции развития
+- изменение структуры экономики и труда (переток людей из сферы производства)
+- массовое использование ИКТ, телекоммуникационная инфраструктура
+- преодоление информационного кризиса (поток информации превышает возможности человека)
+- свобода доступа к информации и её распространения
+- рост информационной культуры, изменения в образовании и укладе жизни
+- опасности, крайнее проявление — информационные войны
+17 мая — Международный день информационного общества (резолюция ГА ООН A/RES/60/252, 2006).`,'Лекция 1 «Структура информатики»');
+q(3,0,'Направления и проекты информационного общества','Программа «Информационное общество»: электронное правительство, качество жизни, преодоление цифрового неравенства, безопасность, культурное наследие, рынок ИКТ, электронные госуслуги и ЭЦП.',`
+## Направления и проекты
+- электронное правительство
+- повышение качества жизни граждан
+- преодоление цифрового неравенства (телекоммуникационная инфраструктура)
+- безопасность в информационном обществе
+- сохранение культурного наследия (цифровые фонды музеев и архивов)
+- развитие рынка ИКТ (технопарки)
+- электронные госуслуги, национальная программная и облачная платформы, платёжная система
+- единые реестры: автодорог, туристический атлас, база документов об образовании, кадастр недвижимости
+- электронный документооборот и ЭЦП
+## Конкретные механизмы
+- единый портал госуслуг, электронный загс, «Электронный регион», ГАС «Управление»
+- межведомственное электронное взаимодействие, единые справочники и классификаторы
+## Этапы политики в России
+- 1991–1994: основы информатизации
+- 1994–1998: от информатизации к информационной политике
+- с 1998: политика построения информационного общества`,'Лекция 1 «Структура информатики»');
+q(4,0,'Составные части информатики и направления её применения','Информатика состоит из трёх частей: научной, прикладной и бизнес-сферы.',`
+## 1. Наука — связанные направления
+- **Кибернетика** — общие законы управления
+- **Теоретическое программирование** — системы и языки программирования, ОС
+- **Искусственный интеллект и когнитивная психология** — принятие решений, распознавание, робототехника
+- **Информационные системы** — информационные процессы в управлении
+- **Вычислительная техника** — элементная база, многопроцессорные комплексы, архитектуры
+- **Информатика в обществе**, **в природе**, **социальная информатика**
+## 2. Прикладная дисциплина
+- моделирование информационных процессов; программные средства; архитектура вычислительных систем и сетей; управление информационными ресурсами; проектирование ИС; алгоритмизация и программирование; CASE-технологии
+## 3. Бизнес-сфера — 4 сегмента рынка
+- ПО, аппаратное обеспечение, ИТ-услуги, телекоммуникации`,'Лекция 1 «Структура информатики»');
+q(5,0,'Свойства информации. Виды информации','Основные свойства: объективность, полнота, достоверность, адекватность, доступность, актуальность, плюс специфические: невоспроизводимость, эмерджентность, операциональность, разрастаемость.',`
+| Свойство | Суть |
+| Объективность | зависит от методов получения |
+| Полнота | достаточность данных для решения |
+| Достоверность | зависит от шумов и точности регистрации |
+| Адекватность | степень соответствия реальному объекту |
+| Доступность | возможность получить и интерпретировать |
+| Актуальность | соответствие текущему моменту |
+| Своевременность | поступает к моменту использования |
+| Репрезентативность | правильность отбора для отражения объекта |
+| Устойчивость | реагирует на изменения исходных данных без потери точности |
+| Коммерческая ценность | даёт прибыль или избавляет от убытков |
+| Понятность | доступна пониманию получателя |
+| Невоспроизводимость | повторный приём не даёт новой информации |
+| Эмерджентность | неожиданность, внезапность |
+| Операциональность | побуждает к действию |
+| Разрастаемость | при передаче информации становится больше |
+## Примеры видов
++ По форме: текстовая, числовая, графическая, звуковая, видео. По восприятию: визуальная, аудиальная, тактильная, обонятельная, вкусовая.`,'Лекция 1');
+q(6,1,'Измерение количества информации. Энтропия','Три уровня измерения: синтаксический (объёмный, структурный, статистический подходы), семантический (тезаурус) и прагматический (полезность). Энтропия — мера неопределённости.',`
+| Уровень | Что исследует | Мера |
+| Синтаксический | внутренние свойства сообщения | объёмный (биты), структурный (Хартли), статистический (Шеннон) |
+| Семантический | смысл | тезаурус; число ссылок на публикации |
+| Прагматический | потребительская ценность | полезность для цели |
+## Семантический уровень
+- тезаурус — накопленные получателем знания и сведения
+- коэффициент содержательности **C = Ic / V**
+## Прагматический уровень
+- полезность разная для разных потребителей, может быть отрицательной (дезинформация)
+## Энтропия
+- равновероятные состояния: **H = log₂N**; в общем случае **H = −Σ pᵢ·log₂pᵢ**
+- N = 1 → H = 0
+- полученная информация **I = H₁ − H₂**`,'Лекции 2');
+q(7,1,'Количество информации. Формула Хартли','Хартли: I = log₂(mⁿ) = n·log₂m, где m — мощность алфавита, n — длина сообщения; все символы равновероятны.',`
+## Вывод
+- алфавит из m символов, сообщение из n символов
+- число разных сообщений K = mⁿ
+- I = log₂K = **n·log₂m** бит
+- для N равновероятных состояний H = log₂N, то есть N = 2ᴵ
+## Свойства меры
+- не учитывает смысл, только длину (структурный подход)
+- **аддитивная**: информация нескольких источников складывается
+- 00111 и 10101 несут одинаковую информацию
+## Определения бита
+- энтропия системы с двумя равновероятными состояниями
+- ответ «да/нет» при равной вероятности
+- информация, уменьшающая неопределённость вдвое
+## Примеры из лекции
+- угадать число 1…32: **5 вопросов**
+- 27 монет, одна легче: log₂27 = 3·log₂3 → **3 взвешивания**
+- кубик, «выпало чётное»: log₂6 − log₂3 = **1 бит**`,'Лекция 2 «Количество информации»');
+q(8,1,'Формула Хартли. Формула Шеннона','Хартли — для равновероятных событий (I = log₂N). Шеннон — для разных вероятностей (H = −Σpᵢlog₂pᵢ). При pᵢ = 1/m Шеннон переходит в Хартли.',`
+## Хартли (структурный подход)
+- I = n·log₂m
+## Шеннон (статистический подход)
+- символ с вероятностью pᵢ несёт −log₂pᵢ бит (минус, так как log₂p < 0 при p < 1)
+- в среднем на символ **H = −Σ pᵢ·log₂pᵢ**, Σpᵢ = 1
+- сообщение из n символов **I = −n·Σ pᵢ·log₂pᵢ**
+## Переход Шеннон → Хартли
+- −Σ (1/m)·log₂(1/m) = log₂m
+## Русский алфавит (34 символа с пробелом)
+- Хартли: log₂34 ≈ 5 бит; Шеннон с частотами ≈ 4,72 бит
+- оценки не совпадают, по Шеннону не больше, чем по Хартли`,'Лекция 2 «Количество информации»');
+q(9,1,'Количество информации. Формула Шеннона. Энтропия','Энтропия H = −Σpᵢlog₂pᵢ — средняя неопределённость системы в битах. Максимальна при равновероятных состояниях. Полученная информация равна уменьшению энтропии.',`
+## Теория вероятностей
+- достоверное событие p = 1, невозможное p = 0
+- вероятность = благоприятные / все исходы; частота — эмпирическое приближение
+## Энтропия
+- **H(X) = −Σ pᵢ·log₂pᵢ**
+- зависит от числа состояний и их вероятностей, а не от того, что это за состояния
+## Теорема о максимуме
+- H(X) ≤ log₂m, равенство при pᵢ = 1/m
+- для двух состояний максимум при p = ½: H = 1 бит
+## Информация
+- I = H₁ − H₂
+- чем менее ожидаемо событие, тем больше информации`,'Лекция 2 «Количество информации»');
+q(10,2,'Данные. Понятия и определения. Носители данных','Данные — зарегистрированные сигналы; информация в виде, позволяющем запоминать, хранить, передавать и обрабатывать её техническими средствами.',`
+## Три определения
+- зарегистрированные сигналы
+- информация в форме, пригодной для хранения, передачи и обработки
+- информация об объекте или отношениях
+## Схема передачи
+\`\`\`Источник → Кодирующее устр. → Канал связи
+                                 ↑ помехи
+Приёмник ← Декодирующее устр. ←──┘\`\`\`
+## Типы
+- **неструктурированные** (одно имя — одно значение): целые, конечной точности, вещественные, символьные, строки, логические
+- **структурированные**: массив, запись, множество, файл, очередь, дерево, список
+## Носители
+- бумага — самый распространённый
+- магнитные (ленты, диски) — изменение магнитных свойств
+- оптические (CD-ROM) — изменение оптических свойств`,'Лекция 3');
+q(11,2,'Единицы измерения, представления и хранения данных','Представление: бит (наименьшая), байт (минимальная адресуемая ячейка). Измерение: Кбайт, Мбайт… с шагом 1024. Хранение: файл.',`
+| Единица | Байт |
+| 1 Кбайт | 2¹⁰ = 1024 |
+| 1 Мбайт | 2²⁰ = 1 048 576 |
+| 1 Гбайт | 2³⁰ ≈ 10⁹ |
+| 1 Тбайт | 2⁴⁰ ≈ 10¹² |
+| 1 Пбайт | 2⁵⁰ ≈ 10¹⁵ |
+Дальше: экса-, зетта-, йотта-. 1 байт = 8 бит.
+## Хранение
+- **файл** — объект переменной длины: последовательность байтов с уникальным собственным именем
+- файлы образуют иерархическую **файловую структуру**: носитель → каталоги → файлы`,'Лекция 3');
+q(12,2,'Числа конечной точности','Числа, представленные ограниченным числом разрядов. Они не замкнуты относительно четырёх арифметических действий, и порядок вычислений влияет на результат.',`
+- разрядная сетка компьютера фиксирована
+- не замкнуты относительно всех четырёх действий
+- есть аппаратные средства обнаружения и исправления ошибок переполнения
+- **порядок выполнения действий важен**
+## Примеры
++ Числа 000…999: 600 + 600 — переполнение; 3 − 5 — отрицательных нет; 7 / 2 = 3,5 — не целое. При a=700, b=400, c=300 выражение (a+b)−c переполняется на первом шаге, а a+(b−c) = 800 вычисляется.`,'Лекция 3');
+q(13,2,'Классификация структурированных данных','По признакам: однородные и неоднородные, статические и динамические, упорядоченные и неупорядоченные; упорядоченные бывают прямого и последовательного доступа.',`
+| Признак | Виды |
+| Состав | однородные · неоднородные |
+| Размер | статические · динамические |
+| Порядок | упорядоченные · неупорядоченные |
+| Доступ (у упорядоченных) | прямой · последовательный |
+## Структуры
+массив, запись, множество, файл, очередь, дерево, список
++ Массив: однородный, прямой доступ по индексу. Запись: неоднородная. Множество: неупорядоченное. Очередь и список: динамические, последовательный доступ.`,'Лекция 3, схема на слайде 6');
+q(14,2,'Нормализованная форма действительных чисел','N = m·qᵖ; число нормализовано, если 1/q ≤ |m| < 1, то есть первая цифра после запятой не ноль.',`
+- m — мантисса, q — основание, p — порядок
+- условие **1/q ≤ |m| < 1**
+- 0,123·10³ нормализовано, 0,0123·10⁴ нет
+- в двоичной системе мантисса начинается с 0,1…
+- даёт однозначную запись и максимальную точность
++ В стандарте IEEE 754 другая нормализация: 1 ≤ |m| < 2. По этому курсу отвечайте по лекции.`,'Лекция «Числа в компьютере»');
+q(15,2,'Прямой, обратный и дополнительный коды','Положительные числа во всех кодах одинаковы. Отрицательные: прямой — 1 в знаке и модуль; обратный — 1 в знаке и инверсия; дополнительный — обратный + 1.',`
+Коды нужны, чтобы заменить вычитание сложением.
+| Код | x < 0 | Пример −0,0110 |
+| Прямой | знак 1 + модуль | 1,0110 |
+| Обратный | знак 1, цифры инвертированы | 1,1001 |
+| Дополнительный | обратный + 1 в младший разряд | 1,1010 |
+## Формулы (двоичная запись, дроби)
+- прямой: x при x ≥ 0; 1 − x при x < 0
+- обратный: 10 + x − 10⁻ⁿ при x < 0
+- дополнительный: 10 + x при x < 0
+## Перенос из знакового разряда
+- обратный код: прибавляется к младшему (циклический перенос)
+- дополнительный: отбрасывается`,'Лекция «Числа в компьютере»');
+q(16,2,'Модифицированные коды чисел, их назначение','Обратный и дополнительный коды с двумя знаковыми разрядами: 00 — плюс, 11 — минус. Нужны для обнаружения переполнения разрядной сетки.',`
+- образуются по тем же правилам, но под знак **два разряда**
+- 00 — положительное, 11 — отрицательное
++ Если после сложения в знаке 01 или 10, произошло переполнение (01 — результат положительный, 10 — отрицательный).
+## Пример: x = 0,1101, y = −0,0110
+\`\`\`дополнительный      обратный
+  00,1101             00,1101
++ 11,1010           + 11,1001
+ 100,0111            100,0110
+ перенос отбросить  +       1
+  00,0111             00,0111\`\`\`
+13 + (−6) = 7 (в шестнадцатых долях).`,'Лекция «Числа в компьютере»');
+q(17,2,'Формы представления чисел в ЭВМ','Две формы: естественная (с фиксированной запятой) и нормальная, или полулогарифмическая (с плавающей запятой).',`
+- **разрядная сетка** — совокупность двоичных разрядов для хранения и обработки чисел
+## Фиксированная запятая
+- запятая перед старшим разрядом (дроби) или после младшего (целые)
+- нулевой бит — знак: 0 «+», 1 «−»
+- 3105₁₀ = C21₁₆ → **0000 1100 0010 0001**
+## Плавающая запятая
+- **N = m·qᵖ**, |m| < 1, положение запятой задаёт порядок
+- 555,441₁₀ ≈ 22B,70E₁₆ = 0,22B70E·16³
++ Фиксированная: быстрая простая арифметика, но узкий диапазон. Плавающая: огромный диапазон, но операции сложнее и есть погрешности округления.`,'Лекция «Числа в компьютере»');
+q(18,2,'Числа с фиксированной и плавающей запятой','Фиксированная: запятая на постоянном месте. Плавающая: число = мантисса × основание^порядок.',`
+## Фиксированная запятая
+- сложение: коды складываются, отрицательные — в обратном или дополнительном коде
+- умножение: сложения и сдвиги, знак отдельно
+- деление без восстановления остатка: остаток положительный → вычитаем делитель, в частное 1; отрицательный → прибавляем, в частное 0
+## Плавающая запятая
+- сложение: **выровнять порядки** → сложить мантиссы → нормализовать
+- умножение: мантиссы перемножить, порядки **сложить**
+- деление: мантиссы разделить, порядки **вычесть**
+## Пример
+\`\`\`x = 0,101001·2^6 (41)
+y = −0,101110·2^5 (−23) = −0,010111·2^6
+сумма мантисс 0,010010 (p=6)
+нормализация  0,10010·2^5 = 18\`\`\``,'Лекция «Числа в компьютере»');
+q(19,2,'Нормализованные и ненормализованные числа','Нормализованное: 1/q ≤ |m| < 1. Пример: 0,123·10³ — да, 0,0123·10⁴ — нет.',`
+- число в форме N = m·qᵖ
+- q = 10: 0,1 ≤ |m| < 1; q = 2: 0,1₂ ≤ |m| < 1
+- **нормализация**: сдвиг мантиссы влево на разряд → порядок −1, вправо → +1
+- результат арифметических операций при необходимости нормализуют
+- 0,010010·2⁶ → 0,10010·2⁵`,'Лекция «Числа в компьютере»');
+q(20,2,'Файловая структура. Путь доступа к файлу','Файл — именованная последовательность байтов. Файловая структура — иерархия: носитель → каталоги → файлы. Путь — перечень носителя и каталогов, ведущих к файлу.',`
+- **файл** — последовательность произвольного числа байтов с уникальным собственным именем
+- вершина структуры — имя носителя, далее каталоги (папки)
+## Имя и путь
++ Имя файла: собственно имя и расширение (тип): report.docx.
++ Полное имя = путь + имя: C:\\Study\\report.docx (Windows), /home/user/report.docx (Linux).
++ Абсолютный путь начинается от корня; относительный — от текущего каталога, «..» означает уровень вверх.
++ Файловая система — часть ОС, отвечающая за хранение, именование и доступ к файлам (FAT32, NTFS, ext4).`,'Лекция 3; путь: ipc.susu.ru, thecode.media');
+q(21,2,'Кодирование графической, аналоговой и звуковой информации','Графика: растровая (пиксели) или векторная (формулы). Звук: дискретизация по времени, квантование по уровню, двоичное кодирование.',`
+## Графика
+- растровое кодирование
+- цвет по принципу **декомпозиции** на основные составляющие
++ RGB для экранов, CMYK для печати. Число цветов N = 2ⁱ; объём растра V = ширина × высота × i.
++ Векторная графика хранит объекты формулами и масштабируется без потерь; фрактальная строится по рекурсивным формулам.
+## Аналоговый сигнал и звук
++ Дискретизация: значения берут через равные интервалы с частотой f (Гц).
++ Квантование: каждое значение округляют до одного из N = 2ⁱ уровней; i — глубина кодирования.
++ Кодирование: номер уровня записывают двоичным числом.
++ Теорема Котельникова: f дискретизации не меньше удвоенной верхней частоты сигнала (CD: 44,1 кГц, 16 бит).
++ Объём звука V = f × i × t × число каналов.`,'Лекция 3; звук: bigenc.ru, habr.com');
+q(22,2,'Кодирование данных в вычислительной технике','Кодирование — преобразование сигнала из формы, удобной для непосредственного использования, в форму для передачи, хранения или автоматической переработки. В ЭВМ оно двоичное.',`
+- алфавит {0, 1}, один разряд = 1 бит
+- два устойчивых состояния просто реализовать технически
+## Числа
+двоичная система; прямой, обратный, дополнительный коды; фиксированная и плавающая запятая; для краткой записи — шестнадцатеричная
+## Текст
+- ASCII (American Standard Code for Information Interchange), введён институтом ANSI
++ ASCII — 7 бит, 128 символов; расширения (Windows-1251, КОИ-8) — 256; Unicode (UTF-8, UTF-16) охватывает все письменности.
+## Графика и звук
+растровое кодирование с декомпозицией цвета; для звука — дискретизация и квантование`,'Лекция 3');
+q(23,3,'Структура ЭВМ. Устройства ввода-вывода','Структура ЭВМ — набор элементов и связей между ними: АЛУ и УУ (процессор), память (ОЗУ, ПЗУ, ВЗУ), устройства ввода-вывода.',`
+- **Процессор** = АЛУ + УУ, основное операционное устройство
+- **Память**: оперативная, постоянная, внешняя
+- **Устройства ввода-вывода**
+## Схема фон Неймана
+\`\`\`    Пульт управления
+           ↕
+   Устройство управления
+     ↕      ↕       ↓
+Ввод→ АЛУ ↔ ОЗУ ↔  ВЗУ →Вывод\`\`\`
+## Ввод
+клавиатура, мышь, трекбол, сканер, дигитайзер, камера
+## Вывод
+монитор, принтеры: матричный, лазерный, светодиодный, струйный`,'Лекции 4 и 6');
+q(24,3,'Общие принципы действия и построения ЭВМ','Принципы фон Неймана: двоичное представление, программное управление, однородность памяти, адресность.',`
+| Принцип | Суть |
+| Двоичная система | данные и команды двоичные, это просто реализовать |
+| Программное управление | вычисления автоматизированы программой |
+| Однородность памяти | программы и данные в одной памяти; над командами можно делать то же, что над данными |
+| Адресность | память из пронумерованных ячеек, процессору доступна любая |
+## Архитектура ЭВМ
+наиболее общие принципы построения: логическая организация, состав и назначение средств, кодирование
+- базовая структура и возможность изменения конфигурации
+- структура памяти, доступ к памяти и внешним устройствам
+- ПО, система команд, форматы данных, интерфейс`,'Лекция 4');
+q(25,3,'Периферийные устройства ЭВМ','Периферийные (внешние) подключаются к системному блоку снаружи. Четыре группы: ввод, вывод, хранение, обмен.',`
+| Группа | Примеры |
+| Ввод | клавиатура, мышь, трекбол, пенмаус, джойстик, сканер, дигитайзер, камера |
+| Вывод | монитор, принтеры: матричный, лазерный, светодиодный, струйный |
+| Хранение | стримеры, ZIP, JAZ, HiFD, магнитооптика, флэш-диски |
+| Обмен | модемы: телефонные, кабельные, радиомодемы |`,'Лекция 6');
+q(26,3,'Классификация ЭВМ по принципу действия и назначению','По принципу действия: цифровые, аналоговые, гибридные. По назначению: универсальные, проблемно-ориентированные, специализированные.',`
+## По принципу действия
+| ЦВМ | информация в цифровой форме |
+| АВМ | в непрерывной форме; быстрее ЦВМ, но точность очень низкая |
+| ГВМ | и в цифровой, и в аналоговой |
+## По назначению
+| Универсальные | широкий круг сложных инженерно-технических задач |
+| Проблемно-ориентированные | узкий круг, обычно управление технологическими объектами |
+| Специализированные | строго определённая группа функций |`,'Лекция 4');
+q(27,3,'Классификация ЭВМ по этапам создания и элементной базе','I — лампы, II — транзисторы, III — интегральные схемы, IV — большие и сверхбольшие ИС, V — ИС повышенной интеграции и оптоэлектроника.',`
+| Пок. | Годы | База | Быстродействие | Память |
+| I | рубеж 50-х | лампы | 10–20 тыс. оп/с | 2–8 Кбайт |
+| II | 1955–1965 | транзисторы (и лампы) | сотни тыс. | до 100 Кбайт |
+| III | с сер. 60-х | интегральные схемы | неск. млн | неск. Мбайт |
+| IV | с сер. 70-х | БИС, СБИС | десятки млн | 1–64 Мбайт |
+| V | развивается | БИС повыш. интеграции, оптоэлектроника | — | — |
++ Годы III и IV поколений и «БИС, СБИС» для IV взяты из внешних пособий.`,'Лекция 4; годы: urok.1sept.ru, portal.tpu.ru');
+q(28,3,'Эволюция вычислительной техники. Поколения ЭВМ','ENIAC (1946, Пенсильванский университет), затем EDVAC с участием фон Неймана; в СССР — МЭСМ Лебедева (1951, Киев). Далее пять поколений по элементной базе.',`
+## Первые машины
+- **ENIAC** (1946): 150 кВт, 5000 сложений или 300 умножений в секунду, 27 т, десятичная система
+- **EDVAC**: участвовал фон Нейман; почти 6000 ламп и 12000 диодов, 56 кВт, 7850 кг; сложение 864 мкс, умножение 2900 мкс
+- **МЭСМ** (1951, С. А. Лебедев) — первая отечественная
+## Поколения
+- **I**: лампы
+- **II** (1955–1965): транзисторы
+- **III**: интегральные схемы, программно-совместимые машины
+- **IV**: многопроцессорные и многомашинные комплексы
+- **V**: повышенная интеграция, оптоэлектроника, «интеллектуализация» компьютеров`,'Лекция 4');
+q(29,3,'Использование ЭВМ. Классификация по назначению','Универсальные (общего назначения), проблемно-ориентированные и специализированные ЭВМ.',`
+| Класс | Для чего |
+| Универсальные | широкий круг сложных задач с большими объёмами данных |
+| Проблемно-ориентированные | узкий круг задач, обычно управление технологическими объектами |
+| Специализированные | строго определённые функции |
++ Примеры: универсальные — мейнфрейм, ПК; проблемно-ориентированные — управляющие ЭВМ цеха; специализированные — бортовой компьютер.
+## Функциональные возможности зависят от
+быстродействия; разрядности и форм представления чисел; ЗУ; периферии; многозадачности; характеристик ОС и ПО; совместимости; надёжности`,'Лекция 4');
+q(30,3,'Классификация ЭВМ по размерам и вычислительной мощности','Суперкомпьютеры, большие ЭВМ, малые ЭВМ, микрокомпьютеры.',`
+Лекция называет только четыре класса, описания добавлены.
++ Суперкомпьютеры — самые мощные, массовый параллелизм: климат, физика, обучение ИИ.
++ Большие ЭВМ (мейнфреймы) — тысячи пользователей, банки и крупные организации.
++ Малые (мини) ЭВМ — управление производством, средние предприятия.
++ Микрокомпьютеры — на микропроцессоре: ПК, ноутбуки, встраиваемые системы.`,'Лекция 4');
+q(31,4,'Системы счисления. Позиционные и непозиционные','Система счисления — совокупность приёмов и правил изображения чисел символами. В позиционной значение цифры зависит от её места, в непозиционной — нет.',`
+- **основание** — количество знаков для записи цифр
+- **разряд** — позиция цифры; **разрядность** — число цифр
+- каждый следующий разряд справа налево больше на степень основания
+- 345 = 3·10² + 4·10¹ + 5·10⁰
++ Пример непозиционной — римская: каждая X в XXX равна 10.
+## В вычислительной технике
+- аппаратура «понимает» только двоичную
+- восьмеричная и шестнадцатеричная — для краткой записи
+- по затратам аппаратуры оптимально основание **e ≈ 2,718** (ближе всего троичная), но выбрана двоичная из-за простоты и быстродействия элементов, простой арифметики и логики`,'Лекция «Системы счисления»');
+q(32,4,'Перевод чисел из одной системы счисления в другую','В десятичную — сумма цифр на степени основания. Из десятичной: целую часть делим на основание (остатки снизу вверх), дробную умножаем (целые части сверху вниз). 2↔8 — триады, 2↔16 — тетрады.',`
++ Алгоритмы перевода в лекции не расписаны, здесь стандартные правила.
+## Любая → 10
+\`\`\`101,01₂ = 4 + 1 + 0,25 = 5,25\`\`\`
+## 10 → 2 (37,25)
+\`\`\`37/2=18 ост 1;  18/2=9 ост 0
+9/2=4 ост 1;    4/2=2 ост 0
+2/2=1 ост 0;    1      → 100101
+0,25·2=0,5 → 0; 0,5·2=1 → 1  → ,01
+Ответ: 100101,01₂\`\`\`
+## 2 ↔ 8 и 16
+\`\`\`100 101,010     = 45,2₈
+0010 0101,0100  = 25,4₁₆\`\`\`
+Группируем от запятой в обе стороны, дописывая нули.`,'Лекция «Системы счисления»');
+q(33,4,'Алгебра логики. Основные понятия логики','Алгебра логики — раздел математической логики о связях между логическими переменными с двумя значениями. Основные понятия: понятие, суждение, высказывание.',`
+## Суждение
+- истинное, ложное или неопределённое
+- состав: субъект S, предикат P, связка «есть / не есть», слова «все», «некоторые», «ни один»
+- простое, если ни одна часть не является суждением
+## Высказывание
+суждение в конкретной языковой форме; сложные строятся связками
+| ¬ | не |
+| ∧ | и |
+| ∨ | или |
+| → | если… то |
+| ↔ | тогда и только тогда |
+## Электронные устройства
+- **комбинационные схемы**: выход зависит только от входов в данный момент
+- **цифровой автомат**: есть внутренние состояния, обязательно содержит память`,'Лекция «Алгебра логики»');
+q(34,4,'Основные положения алгебры логики','Переменные и функции принимают только 0 или 1; функция задаётся таблицей истинности. Приоритет: ¬, ∧, ∨, ⊕, →, ↔.',`
+- 0 — «ложь», 1 — «истина»
+- **логическая функция** — аналог составного высказывания
+- **таблица истинности** — все наборы аргументов (2ⁿ строк) и значения функции
+## Приоритет по убыванию
+отрицание → конъюнкция → дизъюнкция → сильная дизъюнкция → импликация → эквиваленция; скобки меняют порядок
+## Формула по таблице истинности (СДНФ)
+Для каждого набора, где функция = 1, пишем произведение переменных (аргумент 0 берём с отрицанием), затем произведения складываем.
+## Полная система
+¬, ∧, ∨ — через них выражается любая функция
+## Логические элементы
+инвертор, ИЛИ «1», И «&», исключающее ИЛИ «=1», ИЛИ-НЕ, И-НЕ`,'Лекция «Алгебра логики»');
+q(35,4,'Законы и тождества алгебры логики','Переместительный, сочетательный, распределительный, идемпотентности, двойного отрицания, де Моргана, исключённого третьего, поглощения, склеивания.',`
+| Закон | Формулы |
+| Переместительный | x∨y = y∨x ;  xy = yx |
+| Сочетательный | (x∨y)∨z = x∨(y∨z) ;  (xy)z = x(yz) |
+| Распределительный | (x∨y)z = xz∨yz ;  xy∨z = (x∨z)(y∨z) |
+| Идемпотентности | x∨x = x ;  xx = x |
+| Двойного отрицания | ¬¬x = x |
+| Исключённого третьего | x∨¬x = 1 |
+| Противоречия | x·¬x = 0 |
+| Поглощения | x∨xy = x ;  x(x∨y) = x |
+| Склеивания | xy∨x¬y = x ;  (x∨y)(x∨¬y) = x |
+| Де Моргана | ¬(x∨y) = ¬x·¬y ;  ¬(xy) = ¬x∨¬y |
+| Константы | x∨0 = x ;  x∨1 = 1 ;  x·1 = x ;  x·0 = 0 |
++ Закон противоречия и свойства констант добавлены.`,'Лекция «Алгебра логики»');
+q(36,4,'Основные логические функции двух переменных','Конъюнкция, дизъюнкция, исключающее ИЛИ, стрелка Пирса (ИЛИ-НЕ), штрих Шеффера (И-НЕ), импликация, эквиваленция; плюс отрицание.',`
+| A | B | A∧B | A∨B | A⊕B | A↓B | A∣B | A→B | A↔B |
+| 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+- ∧ (AND): 1 только когда оба 1
+- ∨ (OR): 0 только когда оба 0
+- ⊕ (XOR): 1, когда значения разные
+- ↓ стрелка Пирса = ¬(A∨B)
+- ∣ штрих Шеффера = ¬(A∧B)
+- → ложна только при 1→0; A→B = ¬A∨B
+- ↔ истинна при равных значениях`,'Лекция «Алгебра логики»');
+q(37,4,'Понятие алгоритма. Формы представления','Алгоритм — упорядоченный набор математических и логических действий, однозначно определяющий переход от допустимых исходных данных к конечному результату.',`
+## Свойства
+- **массовость** — применим к разным исходным данным
+- **конечность** — завершается результатом или фиксацией причины неудачи
+- **определённость** — на каждом шаге достаточно информации для выполнения
+- **детерминированность** — нет случайности
++ Часто добавляют дискретность и результативность.
+## Формы
+- **вербальная** — пронумерованные инструкции на любом языке
+- **блок-схема** — блоки, соединённые стрелками
++ Также псевдокод и программа.
+## Команды
+ввода-вывода, присваивания, перехода, ветвления, циклов
+## Этапы решения задачи
+постановка → формализация → алгоритм → программирование → совершенствование (отладка, тесты) → эксплуатация`,'Лекция 10');
+q(38,4,'Базовые структуры алгоритмов','Линейная, разветвляющаяся, циклическая. Их комбинациями описывается любой вычислительный алгоритм.',`
+- **Линейная** — все действия в одной цепочке
+- **Разветвляющаяся** — проверка условий: «если-то», «если-то-иначе», «выбор», «выбор-иначе»
+- **Циклическая** — повторение по условию
+| Цикл | Проверка |
+| с предусловием | до тела |
+| с постусловием | после тела |
+| с параметром | по счётчику |
++ Цикл с постусловием выполняется хотя бы раз, с предусловием может не выполниться ни разу.`,'Лекция 10');
+q(39,5,'Аппаратное обеспечение. Состав и конфигурация','Аппаратное обеспечение — устройства, образующие конфигурацию компьютера. Базовая: системный блок, монитор, клавиатура, мышь.',`
+- ПК — универсальная техническая система
+- устройства **внутренние** (в системном блоке) и **внешние (периферийные)**
+- внутренние: материнская плата, жёсткий диск, дисководы, видеокарта, звуковая карта
+- периферия: ввод, вывод, хранение, обмен
++ Конфигурацию можно менять под задачи — принцип открытой архитектуры.`,'Лекция 6');
+q(40,5,'Персональный компьютер. Структура ПК','ПК: системный блок, монитор, клавиатура, мышь. В системном блоке блок питания, материнская плата с процессором и памятью, видеоадаптер, накопители, порты.',`
+## Системный блок
+блок питания, процессор, оперативная память, ПЗУ, видеоадаптер, накопители, порты ввода-вывода
+## Материнская плата
+процессор, чипсет, шины, ОЗУ, ПЗУ с BIOS, слоты
+## Монитор
+визуальное представление данных; размер экрана, шаг маски («зерно»), частота обновления, класс защиты
+## Клавиатура
+основной ручной ввод; полноразмерные и уменьшенные, проводные и беспроводные; раскладки переключает ОС
+## Мышь
+позиционирование: механическая, оптомеханическая, оптическая`,'Лекции 4 и 6');
+q(41,5,'Аппаратное обеспечение. Внутренние устройства','Материнская плата, жёсткий диск, дисководы, видеокарта, звуковая карта.',`
+## Материнская плата
+- **процессор** — арифметические и логические операции
+- **чипсет** — управляет внутренними устройствами, определяет возможности платы
+- **шины** — проводники для обмена сигналами
+- **ОЗУ** — временное хранение; динамическая и статическая
+- **ПЗУ** — «зашитые» программы, образующие BIOS
+- **слоты** — разъёмы для дополнительных устройств
+## Прочие
+- **жёсткий диск** — долговременное хранение; вращающиеся диски с магнитным покрытием, контроллер
+- **дисковод гибких дисков** — перенос небольших объёмов
+- **CD/DVD** — чтение и запись лазерным лучом
+- **видеокарта** — управление экраном, видеопамять
+- **звуковая карта** — обработка звука; главный параметр — разрядность`,'Лекция 6');
+q(42,5,'Устройства ввода-вывода данных','Ввод: командного управления и графические. Вывод: монитор и принтеры четырёх типов.',`
+## Ввод
+- клавиатура, мышь
+- командного управления: трекбол, пенмаус, инфракрасная мышь, джойстик
+- графические: цифровые камеры, планшеты, сканеры
+## Вывод
+| Принтер | Принцип |
+| Матричный | иголки бьют через красящую ленту |
+| Лазерный | тонер наносится под действием лазерного луча |
+| Светодиодный | вместо луча линейка светодиодов |
+| Струйный | микрокапли красителя под давлением |
+- монитор: размер, зерно, частота обновления, класс защиты`,'Лекция 6');
+q(43,5,'Устройства ввода данных','Клавиатура, мышь, устройства командного управления и ввода графики.',`
+- **клавиатура** — основной ручной ввод
+- **мышь** — механическая, оптомеханическая, оптическая
+- **трекбол** — стационарный, шарик крутят ладонью
+- **пенмаус** — аналог ручки с датчиком перемещения
+- **инфракрасная мышь** — беспроводная
+- **джойстик** — рычажно-нажимной манипулятор для игр
+- **цифровая камера** — снимок сразу в цифре
+- **дигитайзер** — планшет и перо для художественной графики
+- **сканеры**: планшетные, ручные, барабанные, сканеры форм, штрих-сканеры`,'Лекция 6');
+q(44,6,'Программное обеспечение. Уровни ПО','Четыре уровня снизу вверх: базовый → системный → служебный → прикладной.',`
+| Уровень | Назначение | Примеры |
+| Базовый | взаимодействие с базовой аппаратурой, «прошит» в ПЗУ | BIOS |
+| Системный | посредник между программами и аппаратурой | драйверы, интерфейс; вместе — ядро ОС |
+| Служебный | проверка, наладка, настройка | файловые менеджеры, архиваторы, диагностика, безопасность |
+| Прикладной | конкретные задачи | редакторы, СУБД, таблицы, CAD, браузеры, ГИС |
+Каждый уровень опирается на предыдущие.`,'Лекция 6');
+q(45,6,'Сервисные системы и системы технического обслуживания','Сервисные расширяют возможности ОС (оболочки, утилиты, операционные среды). Техобслуживание обнаруживает сбои (наладочные, диагностические, тестовые).',`
+## Сервисные системы
+- **оболочки** ОС
+- **утилиты**: дисковые компрессоры, дефрагментаторы, резервное копирование, архиваторы, оптимизаторы памяти, восстановление данных, антивирусы
+- **операционные среды** (интерфейсные системы)
+## Техническое обслуживание
+программно-аппаратные средства обнаружения сбоев: наладочные, диагностические, тестовые`,'Лекция 6');
+q(46,6,'Операционная система. Определение и функционал','ОС — совокупность программ, управляющих работой всех устройств ПК и процессом выполнения прикладных программ.',`
+## Семь функций
+1. контроль работоспособности оборудования
+2. начальная загрузка
+3. управление устройствами
+4. управление файловой системой
+5. взаимодействие пользователя с ПК
+6. загрузка и выполнение прикладных программ
+7. распределение ресурсов
+## Требования к современным ОС
+многозадачность; графический интерфейс; использование возможностей микропроцессоров; устойчивость и защищённость; независимость от аппаратуры; безопасность; совместимость с приложениями
++ Примеры: Windows, Linux, macOS, Android.`,'Лекция 6');
+q(47,6,'Системное программное обеспечение','Состав: ОС, сервисные программы, инструментальные средства, система технического обслуживания.',`
+| Компонент | Назначение |
+| ОС | эффективное функционирование ПК в разных режимах |
+| Сервисные программы | дополнительные услуги: оболочки, утилиты, среды |
+| Инструментальные средства | разработка и отладка ПО: трансляторы, загрузчики, редакторы, отладчики |
+| Техобслуживание | диагностика, тестирование, поиск неисправностей |`,'Лекция 6');
+q(48,6,'Прикладное программное обеспечение','Прикладные программы пользователя и пакеты прикладных программ: проблемно-ориентированные, общего назначения, интегрированные.',`
+## Проблемно-ориентированные ППП
+узкая направленность: делопроизводство, бухгалтерия, финансовый анализ, CAD, издательские системы
+## Общего назначения (методо-ориентированные)
+типовая обработка данных: MS Office, Web-редакторы, браузеры, графические редакторы
+## Интегрированные ППП
+модули обмениваются данными через единый интерфейс, **5 компонентов**:
+1. табличный процессор
+2. текстовый редактор
+3. СУБД
+4. графический редактор
+5. коммуникационные средства`,'Лекция 6');
+q(49,7,'Устройства хранения и обмена данными','Хранение: стримеры, съёмные и магнитооптические диски, флэш. Обмен: модемы для связи удалённых компьютеров.',`
+## Хранение
+- **стример** — кассета с магнитной лентой
+- съёмные магнитные диски: ZIP, JAZ, HiFD
+- магнитооптические накопители
+- **флэш-диски** на **энергонезависимой** флэш-памяти (в слайде опечатка «энергозависимой»)
+## Обмен
+- **модемы**: телефонные (коммутируемые), кабельные, радиомодемы
+- каналы различают по физической линии (проводные, оптоволоконные, кабельные, радио), по использованию (коммутируемые, выделенные), по способу передачи (цифровые, аналоговые)`,'Лекция 6');
+q(50,7,'Внутренние и внешние запоминающие устройства','Внутренняя (электронная) память: ОЗУ, кэш, ПЗУ, полупостоянная, буферная, виртуальная. Внешняя: магнитные и оптические диски, ленты.',`
+## Внутренняя
+- ОЗУ — энергозависимое
+- кэш — буфер между процессором и ОЗУ
+- ПЗУ и полупостоянная — энергонезависимы
+- буферная, виртуальная
+## Внешняя
+- жёсткие и гибкие диски, магнитооптика, CD, DVD, ленты
+- доступ **прямой** (диски) и **последовательный** (ленты)
++ Внутренняя быстрее и дороже за байт, но меньше; внешняя медленнее, больше и хранит без питания.`,'Лекция 7');
+q(51,7,'Хранение информации. Характеристики памяти','Хранение — отображение информации в расположении физических объектов. Характеристики: объём, быстродействие, производительность, достоверность.',`
+## Для хранения нужно
+представить на носителе; записать и прочитать; найти при чтении; найти место при записи
+| Объём | число ячеек, байт |
+| Быстродействие | время записи и чтения |
+| Производительность | скорость потока, Мбайт/с |
+| Достоверность | наработка на отказ; контрольная сумма |`,'Лекция 7');
+q(52,7,'Постоянная и полупостоянная память','Постоянная: масочные и программируемые ПЗУ. Полупостоянная: репрограммируемые, ферроэлектрические, флэш. Все энергонезависимы.',`
+| Вид | Особенность |
+| Масочные ПЗУ | программируются при изготовлении рисунком шаблона |
+| Программируемые | однократно программатором перед установкой |
+| Репрограммируемые | многократно стираются и пишутся |
+| Ферроэлектрические | перепрограммируются только в устройстве |
+| Флэш | электрически; ячейка — один полевой транзистор |
+- в ПЗУ компьютера находится BIOS`,'Лекция 7');
+q(53,7,'Хранение информации. Запоминающие устройства','ЗУ обеспечивают хранение и воспроизведение информации. Электронная память — внутренняя, большие массивы и базы данных — на внешней.',`
+## Электронная
+оперативная, кэш, постоянная, полупостоянная, буферная, виртуальная
+## Внешняя
+магнитные и оптические диски, ленты, магнитооптика
+## Доступ
+- прямой — обращение к блокам по адресам в любом порядке
+- последовательный — ленты
+## Характеристики
+объём, быстродействие, производительность, достоверность`,'Лекция 7');
+q(54,7,'Электронная память','Внутренняя память: ОЗУ, кэш, постоянная, полупостоянная, буферная, виртуальная.',`
+## ОЗУ
+обмен между процессором, внешней памятью и периферией; энергозависима
+- **динамическая** — элементы-конденсаторы
+- **статическая** — триггеры, хранит, пока есть питание
++ Статическая быстрее и дороже (кэш), динамическая плотнее и дешевле (основное ОЗУ, требует регенерации).
+## Кэш (СОЗУ)
+буфер между быстрым процессором и медленным ОЗУ; блоки данных и каталог их соответствия областям ОЗУ
+## Постоянная и полупостоянная
+масочные, программируемые, репрограммируемые, ферроэлектрические ПЗУ, флэш
+## Виртуальная
+процессору доступно больше памяти, чем есть физически; объём определяется возможностями адресации`,'Лекция 7');
+q(55,7,'Внешняя память ЭВМ','Магнитные диски, оптические диски, магнитные ленты. Доступ прямой (диски) и последовательный (ленты).',`
+| Устройство | Главное |
+| Жёсткий диск | есть в любом ПК; доступ за миллисекунды |
+| Гибкий диск (FDD) | хранение и распространение в первых ПК |
+| Магнитооптический | термомагнитная запись лазером; чтение по поляризации света |
+| Оптические | CD-R (однократно), CD-RW (многократно), DVD |
+| Лента | последовательный доступ, самая дешёвая |
++ Объёмы дисков из лекции (десятки Гбайт) устарели: сейчас терабайты, широко используются SSD на флэш-памяти.`,'Лекция 7');
+q(56,8,'Каналы и линии связи','Канал связи — технические средства распространения сигналов от передатчика к приёмнику. Линия связи — физическая среда. Главная характеристика канала V = I/T, бит/с.',`
+- тип канала определяет характер и величину помех
+## Модель передачи
+\`\`\`Источник → Передатчик → Линия → 
+→ Приёмник → Потребитель
+   (кодирование, помехи, декодирование)\`\`\`
+Полная модель: передатчик, кодирующее устройство, кодер канала, канал, декодер канала, декодирующее устройство, приёмник.
+## Каналы в вычислительных системах
+выделенные телефонные линии, радио, спутник, специальные цифровые, витая пара, коаксиал, оптоволокно`,'Лекция 7 «Передача информации»');
+q(57,8,'Классификация линий связи','По природе: механические, акустические, оптические, электрические (проводные и беспроводные). Кабельные (витая пара, коаксиал, оптоволокно) и беспроводные (радио, спутник, сотовая).',`
+| Линия | Особенности |
+| Кабельные | провода в оболочках; механическая, электрическая и электромагнитная защита |
+| Витая пара | два медных проводника, с экраном или без (без — слабая помехозащищённость) |
+| Коаксиальный | центральная жила и внешний экран; трудно прослушать |
+| Оптоволокно | свет по стеклянному волокну; одномодовый и многомодовые |
+| Радиоволны | во все стороны, сигнал слабеет с расстоянием |
+| Спутниковые | спутник — ретранслятор |
+| Сотовая | соты с базовыми станциями, переключение автоматическое |`,'Лекция 7');
+q(58,8,'Коммуникации. Виды коммуникаций','Коммуникации: материальные, информационные, энергетические. Информационные: аудио, видео, аудиторные, печатные, компьютерные.',`
+## Информационная сеть
+коммуникационная среда, где продуктом обработки, хранения, передачи и использования является информация; «рабочий орган» — компьютер
+## Компьютерная коммуникационная среда
+правила и средства обмена информацией между людьми с помощью компьютеров
+| Сервер | главный компьютер: доступ к общей базе и устройствам |
+| Клиент | ЭВМ с доступом к ресурсам сервера |
+| Узел (абонент) | генерирует или потребляет информацию |
+| Протокол | единые правила представления, передачи и восприятия данных |
+| Пакет | последовательность байтов для передачи по сети |`,'Лекция 7');
+q(59,9,'Информационная система. Основные понятия','ИС — система для хранения, поиска и обработки информации вместе с организационными ресурсами (людскими, техническими, финансовыми), которые обеспечивают и распространяют информацию (ISO/IEC 2382:2015).',`
+## Подсистемы
+- **функциональные** (поддержка управления): маркетинг, планирование, учёт и анализ, контроллинг
+- **обеспечивающие** (обработка информации): информационное, математическое, программное, техническое, организационное, правовое обеспечение
+## Информационные технологии
+дисциплины и области деятельности по управлению и обработке данных с помощью вычислительной техники; классы: общего назначения, методо-ориентированные, проблемно-ориентированные`,'Лекция 8');
+q(60,9,'Создание информационной системы. Стадии','По ГОСТ 34.601-90 восемь стадий: от формирования требований до сопровождения.',`
+1. Формирование требований
+2. Разработка концепции
+3. Техническое задание
+4. Эскизный проект
+5. Технический проект
+6. Рабочая документация
+7. Ввод в действие
+8. Сопровождение`,'Лекция 8');
+q(61,9,'Структура и архитектура информационной системы','Виды структур: функциональная, техническая, организационная, алгоритмическая, информационная. Архитектура — организационная структура системы (IEEE 610.12-1990).',`
+## Четыре области архитектуры
+бизнес-архитектура; архитектура программных систем; технологическая (инфраструктурная); информационная
+## Централизованная
+единый центр хранения данных (БД): файл-серверная, клиент-серверная двухуровневая и трёхуровневая
++ Файл-сервер отдаёт файлы, обработка на клиенте. Двухуровневая: сервер БД выполняет запросы. Трёхуровневая: клиент — сервер приложений — сервер БД.
+## Облачная
+виртуализация и веб-сервисы: данные, инфраструктура, ПО, платформа, рабочее место, «всё как услуга»`,'Лекция 8');
+q(62,9,'Классификация информационных систем','По архитектуре, степени автоматизации, характеру обработки данных, сфере применения и охвату задач.',`
+| Признак | Классы |
+| Архитектура | настольные; распределённые (файл-серверные, клиент-серверные) |
+| Автоматизация | автоматизированные; автоматические |
+| Обработка данных | информационно-поисковые; решающие |
+| Сфера | экономические, медицинские, географические и др. |
+| Охват задач | персональные, групповые, корпоративные |
+К корпоративным в лекции отнесены СОД, ИСУ, СППР, экспертные системы.`,'Лекция 8');
+q(63,9,'Классификация ИС по архитектуре и степени автоматизации','Архитектура: настольные и распределённые. Автоматизация: автоматизированные (человек участвует) и автоматические (участие не нужно или эпизодическое).',`
+## По архитектуре
+- **настольные (локальные)** — все компоненты на одном компьютере
+- **распределённые** — на нескольких: файл-серверные и клиент-серверные
+## По степени автоматизации
+- **автоматизированные** — автоматизация может быть неполной
+- **автоматические** — полная, персонал не нужен или вмешивается эпизодически`,'Лекция 8');
+q(64,9,'Классификация ИС по характеру обработки данных и охвату задач','По обработке: информационно-поисковые и решающие. По охвату: персональные, групповые, корпоративные (СОД, ИСУ, СППР, ЭС).',`
+## По характеру обработки
+- **информационно-справочные (поисковые)** — поиск и выдача информации
+- **обработки данных (решающие)** — сложные алгоритмы: АСУ, СППР
+## По охвату задач
+- персональная, групповая, корпоративная
+- СОД — электронная обработка данных
+- ИСУ — информационные системы управления
+- СППР — поддержка принятия решений
+- ЭС — экспертные системы`,'Лекция 8');
+const T=[
+[[1,36],'Аналоговый сигнал длительностью 1 мин 4 с оцифрован с частотой 32 Гц и 16 уровнями дискретизации. Найти в байтах размер кода.',`t = 64 с; отсчётов 64·32 = 2048
+16 уровней = 2^4 → 4 бита
+V = 2048·4 = 8192 бит = 8192/8`,'1024 байта'],
+[[7,59],'Упростите по закону склеивания: a·b·c ∨ a·¬(b·c)',`Пусть y = b·c: a·y ∨ a·¬y
+склеивание: x·y ∨ x·¬y = x`,'a'],
+[[21,39],'Переведите в десятичную и проверьте обратно: 0,1000110₂; 0,34₈; 0,A4₁₆',`0,100011₂ = 1/2+1/32+1/64 = 0,546875
+0,34₈  = 3/8+4/64     = 0,4375
+0,A4₁₆ = 10/16+4/256  = 0,640625
+
+Обратно (умножаем на основание):
+0,4375·8 = 3,5 → 3; 0,5·8 = 4 → 4
+0,640625·16 = 10,25 → A; 0,25·16 = 4
+0,546875·2 по шагам: 1,0,0,0,1,1`,'0,546875; 0,4375; 0,640625'],
+[[4,33],'4-гранную пирамидку бросают один раз. Одна грань выпадает в половине случаев, вторая в 4 раза реже, третья в 2 раза чаще второй. Сколько информации даёт бросок?',`p1 = 1/2
+p2 = p1/4 = 1/8
+p3 = 2·p2 = 1/4
+p4 = 1 − 1/2 − 1/8 − 1/4 = 1/8
+H = 1/2·1 + 1/8·3 + 1/4·2 + 1/8·3`,'1,75 бита'],
+[[5,48],'Упростите: (¬a ∨ c)·¬(a·c)·(b ∨ ¬c)·¬(b·c)',`де Морган: ¬(ac) = ¬a∨¬c ; ¬(bc) = ¬b∨¬c
+(¬a∨c)(¬a∨¬c) = ¬a    склеивание
+(¬c∨b)(¬c∨¬b) = ¬c    склеивание`,'¬a·¬c'],
+[[10,44],'Два текста равной длины: алфавиты 8 и 16 символов. Во сколько раз различается количество информации?',`I1 = n·log2 8  = 3n
+I2 = n·log2 16 = 4n
+I2/I1 = 4/3`,'во втором в 4/3 раза больше'],
+[[22,34],'Вычтите и проверьте: 1) 10001₂ из 1110,11₂; 2) 1A₁₆ из 31₁₆',`1) 1110,11₂ = 14,75 ; 10001₂ = 17
+   14,75 − 17 = −2,25 = −10,01₂
+2) 1 < A, занимаем: 17 − 10 = 7; 2 − 1 = 1
+   = 17₁₆.  Проверка: 49 − 26 = 23`,'−10,01₂ ; 17₁₆','Отрицательный ответ в пункте 1 необычен: возможно, в билете опечатка. Уточните на консультации.'],
+[[2,41],'Объём в Кбайтах моноаудиофайла: 16 с, глубина звука 64 бит, частота 40 кГц.',`V = 40000·64·16·1 = 40 960 000 бит
+  = 5 120 000 байт
+5 120 000 / 1024`,'5000 Кбайт'],
+[[29,35],'Вычислите: 1010₁₀ + (106₁₆ − 11011101₂) · 12₈',`106₁₆ = 262 ; 11011101₂ = 221 ; 12₈ = 10
+(262 − 221)·10 = 410
+1010 + 410`,'1420₁₀','В файле билета знак перед 12₈ не отобразился; принято умножение.'],
+[[24,62],'За сколько минут модем (12800 бит/с) передаст растр 800×600 при палитре 1 048 576 цветов?',`1 048 576 = 2^20 → 20 бит
+V = 800·600·20 = 9 600 000 бит
+t = 9 600 000/12800 = 750 с`,'12,5 минуты'],
+[[3,49],'Переведите 19673,214 в шестнадцатеричную, 6 знаков после запятой.',`19673/16 = 1229 ост 9
+1229/16  = 76   ост 13 (D)
+76/16    = 4    ост 12 (C)     → 4CD9
+0,214·16 = 3,424  → 3
+0,424·16 = 6,784  → 6
+0,784·16 = 12,544 → C
+0,544·16 = 8,704  → 8
+0,704·16 = 11,264 → B
+0,264·16 = 4,224  → 4`,'4CD9,36C8B4₁₆'],
+[[50,60],'Распознаются 2 страницы в минуту, алфавит 128 символов, страница 40 строк по 50 символов. Сколько байт в документе после 4 минут?',`страниц 2·4 = 8
+символов 8·40·50 = 16000
+128 = 2^7 → 7 бит
+V = 16000·7 = 112000 бит`,'14000 байт'],
+[[8,31],'По возрастанию: 6E₁₆, 142₈, 1101001₂, 100₁₀',`6E₁₆ = 110
+142₈ = 98
+1101001₂ = 105`,'142₈ < 100 < 1101001₂ < 6E₁₆'],
+[[23,38],'Цвет пикселя: красная, зелёная, синяя составляющие. Зелёной и синей по 8 бит. Растр 16×16 занимает 1024 байта. Сколько бит у красной?',`1024 байта = 8192 бит
+пикселей 256
+8192/256 = 32 бита на пиксель
+32 − 8 − 8`,'16 бит'],
+[[21,22,64],'По таблице истинности: тождественно истинна или ложна a·(b·(¬a ∨ ¬b))?',`a b | ¬a∨¬b | b·(…) | F
+0 0 |   1   |   0   | 0
+0 1 |   1   |   1   | 0
+1 0 |   1   |   0   | 0
+1 1 |   0   |   0   | 0`,'тождественно ложна'],
+[[30,25],'В ящике 40 мячей, чёрных и белых. «Вынут белый» несёт 3 бита. Сколько чёрных?',`3 = log2(1/p) → p = 1/8
+белых 40/8 = 5; чёрных 40 − 5`,'35'],
+[[26,61],'Объём видеофайла в Гбайтах: 32 с, 64 кадра/с, 1280×1024, 32 бит, без звука.',`кадр 1280·1024·4 байт = 5 Мбайт
+кадров 32·64 = 2048
+V = 5·2048 = 10240 Мбайт`,'10 Гбайт'],
+[[11,46],'Таблица истинности: ¬(x ∨ y)·(x·¬y)',`x y | ¬(x∨y) | x·¬y | F
+0 0 |   1    |  0   | 0
+0 1 |   0    |  0   | 0
+1 0 |   0    |  1   | 0
+1 1 |   0    |  0   | 0`,'F = 0 на всех наборах'],
+[[40,32],'Сколько байт нужно для изображения 1280×1024 при 16 цветах?',`16 = 2^4 → 4 бита
+1280·1024·4/8`,'655 360 байт (640 Кбайт)'],
+[[20,42],'Сложите и проверьте: 1) 1011₂, 11₂, 111,1₂; 2) 7,5₈ и 14,6₈',`1) 1011+11 = 1110; 1110+111,1 = 10101,1₂
+   проверка 11+3+7,5 = 21,5
+2) 5+6 = 11 → пишем 3, перенос 1
+   7+4+1 = 12 → пишем 4, перенос 1
+   1+1 = 2
+   проверка 7,625+12,75 = 20,375`,'10101,1₂ ; 24,3₈'],
+[[53,63],'Перемножьте и проверьте: 1) 101₂ и 1111,001₂; 2) 7,5₈ и 1,6₈',`1) 1111,001·101 = 1111,001 + 111100,1
+   = 1001011,101₂
+   проверка 15,125·5 = 75,625
+2) 7,625·1,75 = 13,34375
+   13 = 15₈; 0,34375·8 = 2,75 → 2
+   0,75·8 = 6`,'1001011,101₂ ; 15,26₈'],
+[[27,45],'Текст 51200 символов, символ — 1 байт, каждый передаётся дважды, время 128 с. Скорость в байт/с?',`V = 51200·2 = 102400 байт
+v = 102400/128`,'800 байт/с'],
+[[9,37],'Вычтите и проверьте: 1) 111,1₂ из 10010₂; 2) 16,54₈ из 30,01₈',`1) 10010 − 111,1 = 1010,1₂
+   проверка 18 − 7,5 = 10,5
+2) 30,01₈ − 16,54₈ = 11,25₈
+   проверка 24,015625 − 14,6875 = 9,328125`,'1010,1₂ ; 11,25₈'],
+[[6,43],'Переведите 37,25 и 206,125 в 2, 8, 16 и проверьте.',`37,25   = 100101,01₂   = 45,2₈  = 25,4₁₆
+206,125 = 11001110,001₂ = 316,1₈ = CE,2₁₆
+проверка:
+32+4+1+0,25 = 37,25
+12·16+14+2/16 = 206,125`,'см. решение'],
+[[28,47],'Сканер 1024×512 точек на дюйм; изображение 8×4 дюйма занимает около 64 Мбайт. Глубина цвета в битах?',`точек (8·1024)·(4·512) = 2^24
+64 Мбайт = 2^26 байт = 2^29 бит
+i = 2^29/2^24 = 2^5`,'32 бита'],
+[[13,10,54],'Заполните таблицу: даны 101010₂, 127₈, 269₁₀, 9B₁₆; записать каждое в четырёх системах.',`двоичная  | 8   | 10  | 16
+101010    | 52  | 42  | 2A
+1010111   | 127 | 87  | 57
+100001101 | 415 | 269 | 10D
+10011011  | 233 | 155 | 9B`,'см. таблицу'],
+[[12,56],'Переведите 46,5625 и 89,65625 в 2, 8, 16 и проверьте.',`46,5625  = 101110,1001₂  = 56,44₈  = 2E,9₁₆
+89,65625 = 1011001,10101₂ = 131,52₈ = 59,A8₁₆
+проверка:
+2·16+14+9/16 = 46,5625
+5·16+9+10/16+8/256 = 89,65625`,'см. решение'],
+[[17,58],'Для экрана 256×128 выделено 32 Кбайта. Сколько максимум цветов?',`32 Кбайт = 262144 бит
+точек 32768
+i = 8 бит → 2^8`,'256 цветов'],
+[[16,55],'По возрастанию: 777₈, 101111111₂, 2FF₁₆, 500₁₀',`777₈ = 511
+101111111₂ = 383
+2FF₁₆ = 767`,'101111111₂ < 500 < 777₈ < 2FF₁₆'],
+[[15,57],'22 яхты, номер каждой пишется минимальным одинаковым числом бит. Финишировали 20. Объём сообщения?',`2^4 < 22 ≤ 2^5 → 5 бит
+V = 20·5`,'100 бит']
+];
+const QUIZ=[
+['Формула Хартли для сообщения из n символов алфавита мощности m','I = n·log₂m','I = m·log₂n','I = n·m','I = −Σp·log₂p'],
+['Когда формула Шеннона переходит в формулу Хартли?','Когда все символы равновероятны','Когда символов ровно два','Когда сообщение длинное','Никогда'],
+['Энтропия системы с одним возможным состоянием','0 бит','1 бит','бесконечна','½ бита'],
+['Свойство «повторный приём не даёт новой информации»','Невоспроизводимость','Актуальность','Эмерджентность','Репрезентативность'],
+['Коэффициент содержательности информации','C = Ic / V','C = V / Ic','C = Ic · V','C = Ic − V'],
+['Уровень измерения, связанный с полезностью','Прагматический','Семантический','Синтаксический','Статистический'],
+['Минимальная адресуемая ячейка памяти','байт','бит','слово','Кбайт'],
+['Числа конечной точности','не замкнуты относительно арифметических действий','всегда дают точный результат','не вызывают переполнения','не зависят от порядка действий'],
+['Дополнительный код отрицательного числа','обратный код + 1 в младший разряд','прямой код + 1','инверсия всех разрядов, включая знак','модуль с 1 в знаке'],
+['Знаковые разряды отрицательного числа в модифицированном коде','11','00','01','10'],
+['Нормализованная мантисса (по лекции)','1/q ≤ |m| < 1','1 ≤ |m| < q','0 < |m| < q','|m| > 1'],
+['При умножении чисел с плавающей запятой порядки','складываются','вычитаются','перемножаются','выравниваются'],
+['Что делают первым при сложении чисел с плавающей запятой?','Выравнивают порядки','Нормализуют','Складывают порядки','Инвертируют мантиссы'],
+['Принцип однородности памяти','программы и данные хранятся в одной памяти','все ячейки пронумерованы','данные двоичные','память одного типа'],
+['Элементная база II поколения','транзисторы','электронные лампы','интегральные схемы','СБИС'],
+['Элементная база III поколения','интегральные схемы','транзисторы','лампы','реле'],
+['Первая отечественная ЭВМ','МЭСМ (1951)','БЭСМ-6','ENIAC','EDVAC'],
+['АВМ по сравнению с ЦВМ','быстрее, но точность низкая','медленнее и точнее','быстрее и точнее','работают с дискретными данными'],
+['Оптимальное по затратам аппаратуры основание системы счисления','e ≈ 2,718','2','10','16'],
+['Импликация A→B ложна, когда','A = 1, B = 0','A = 0, B = 1','A = 0, B = 0','A = 1, B = 1'],
+['Стрелка Пирса — это','ИЛИ-НЕ','И-НЕ','исключающее ИЛИ','эквиваленция'],
+['Штрих Шеффера — это','И-НЕ','ИЛИ-НЕ','исключающее ИЛИ','импликация'],
+['x ∨ (x ∧ y) = x — это закон','поглощения','склеивания','идемпотентности','де Моргана'],
+['¬(x ∨ y) равно','¬x ∧ ¬y','¬x ∨ ¬y','x ∧ y','¬x ∨ y'],
+['Старшая по приоритету операция после скобок','отрицание','конъюнкция','дизъюнкция','импликация'],
+['Свойство алгоритма «применим к разным исходным данным»','массовость','конечность','определённость','детерминированность'],
+['Цикл, тело которого выполнится хотя бы раз','с постусловием','с предусловием','с параметром','любой'],
+['Что НЕ входит в базовую конфигурацию ПК?','принтер','монитор','клавиатура','мышь'],
+['Где хранится BIOS?','в ПЗУ','в ОЗУ','в кэше','в видеопамяти'],
+['Уровни ПО снизу вверх','базовый, системный, служебный, прикладной','системный, базовый, прикладной, служебный','базовый, служебный, системный, прикладной','прикладной, служебный, системный, базовый'],
+['Драйверы относятся к уровню','системному','базовому','служебному','прикладному'],
+['Трансляторы и отладчики — это','инструментальные средства','сервисные системы','прикладные пакеты','техобслуживание'],
+['Запоминающий элемент динамической памяти','конденсатор','триггер','реле','диод'],
+['Кэш — буфер между','процессором и ОЗУ','ОЗУ и диском','клавиатурой и экраном','двумя дисками'],
+['Устройство с последовательным доступом','накопитель на магнитной ленте','жёсткий диск','CD-ROM','ОЗУ'],
+['Виртуальная память позволяет','видеть больше памяти, чем есть физически','ускорить процессор','хранить без питания','сжимать файлы'],
+['Основная характеристика канала связи','скорость передачи V = I/T','длина кабеля','цвет оболочки','число узлов'],
+['Линия связи — это','физическая среда передачи','правила обмена','главный компьютер','пакет данных'],
+['Протокол связи — это','единые правила передачи данных','физическая среда','компьютер-клиент','последовательность байтов'],
+['Стандарт стадий создания ИС','ГОСТ 34.601-90','ISO 9001','IEEE 802.3','ГОСТ 2.105'],
+['Стадия после технического задания','эскизный проект','технический проект','рабочая документация','ввод в действие'],
+['ИС без участия персонала (или с эпизодическим)','автоматическая','автоматизированная','настольная','справочная'],
+['Сколько компонентов в интегрированном ППП?','5','3','4','7']
+];
+const CARDS=[['Информатика','Фундаментальная наука о структуре и свойствах информации и процессах работы с ней средствами вычислительной и организационной техники'],['Информация','Сведения, уменьшающие неопределённость знания об окружающем мире'],['Данные','Зарегистрированные сигналы'],['Энтропия','Мера неопределённости состояния случайной величины'],['1 бит','Энтропия системы с двумя равновероятными состояниями'],['Тезаурус','Совокупность накопленных знаний и сведений пользователя или системы'],['Кодирование','Преобразование сигнала в форму, удобную для передачи, хранения или переработки'],['Файл','Последовательность произвольного числа байтов с уникальным собственным именем'],['Разрядная сетка','Совокупность двоичных разрядов для хранения и обработки чисел'],['Архитектура ЭВМ','Наиболее общие принципы построения ЭВМ'],['Структура ЭВМ','Набор элементов и устройств и связей между ними'],['Процессор','Основное операционное устройство: АЛУ + УУ'],['Система счисления','Совокупность приёмов и правил изображения чисел символами'],['Основание системы счисления','Количество знаков для записи цифр'],['Алгебра логики','Раздел матлогики о связях логических переменных с двумя значениями'],['Таблица истинности','Все комбинации входных переменных и значения функции'],['Алгоритм','Упорядоченный набор действий, однозначно ведущий от исходных данных к результату'],['Операционная система','Программы, управляющие всеми устройствами ПК и выполнением прикладных программ'],['Чипсет','Набор микросхем, управляющих внутренними устройствами'],['Шины','Наборы проводников для обмена сигналами между внутренними устройствами'],['Кэш','Быстрый буфер между процессором и ОЗУ'],['Прямой доступ','Обращение к блокам по адресам в произвольном порядке'],['Канал связи','Технические средства распространения сигналов от передатчика к приёмнику'],['Линия связи','Физическая среда, обеспечивающая передачу информации'],['Сервер','Главный компьютер сети, дающий доступ к общим ресурсам'],['Пакет','Последовательность байтов для передачи по сети'],['Информационная система','Система хранения, поиска и обработки информации плюс организационные ресурсы'],['Информационные технологии','Дисциплины и области деятельности по управлению и обработке данных на ЭВМ']];
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const BLANK=()=>({xp:0,xpDay:{},streak:0,last:'',done:{},box:{},star:{},best:{},known:{},tk:{},miss:{},date:'',mute:false,p:{},ses:null,cs:null,tab:''});
+let S=BLANK(),saveOk=true;
+try{Object.assign(S,JSON.parse(localStorage.getItem('inf-exam-v2')||localStorage.getItem('inf-exam-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('inf-exam-v2',JSON.stringify(S));saveOk=true}catch(e){saveOk=false}};
+const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date()),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+const liveStreak=()=>S.last==today()||S.last==ago(1)?S.streak:0;
+function touch(){const t=today();if(S.last==t)return;S.streak=S.last==ago(1)?S.streak+1:1;S.last=t}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CARDMAP=[0,0,2,1,1,1,2,2,2,3,3,3,4,4,4,4,4,6,5,5,7,7,8,8,8,8,9,9];
+const FACTS=[
+[0,'Три направления информатики','техническое, прикладное и фундаментальное'],
+[0,'Три составные части информатики','наука, прикладная дисциплина и бизнес-сфера'],
+[0,'Четыре сегмента рынка информатики','ПО, аппаратное обеспечение, ИТ-услуги и телекоммуникации'],
+[0,'Откуда термин «informatique»','information (информация) + automatique (автоматизация)'],
+[0,'Международный день информационного общества','17 мая'],
+[0,'Свойство информации «побуждает к действию»','операциональность'],
+[0,'Свойство информации «неожиданность, внезапность»','эмерджентность'],
+[0,'Главный продукт информационного общества','информация и знания'],
+[1,'Три уровня измерения информации','синтаксический, семантический, прагматический'],
+[1,'Три подхода синтаксического уровня','объёмный, структурный, статистический'],
+[1,'Формула Шеннона','H = −Σ pᵢ·log₂pᵢ'],
+[1,'Формула Хартли','I = n·log₂m'],
+[1,'Энтропия системы с единственным состоянием','0 бит'],
+[1,'Сколько вопросов «да/нет» нужно, чтобы угадать число от 1 до 32','5 (log₂32)'],
+[1,'Информация с отрицательной полезностью','дезинформация'],
+[1,'На чём основан семантический уровень измерения','на тезаурусе получателя'],
+[2,'1 Кбайт','1024 байта (2¹⁰)'],
+[2,'1 байт','8 бит'],
+[2,'Прямой код отрицательного числа','1 в знаковом разряде и модуль числа'],
+[2,'Обратный код отрицательного числа','знак 1, остальные цифры инвертированы'],
+[2,'Дополнительный код отрицательного числа','обратный код + 1 в младший разряд'],
+[2,'Назначение модифицированных кодов','обнаружение переполнения (два знаковых разряда)'],
+[2,'Знаковые разряды «плюс» и «минус» в модифицированном коде','00 и 11'],
+[2,'Расшифровка ASCII','American Standard Code for Information Interchange'],
+[2,'Носители данных','бумага, магнитные и оптические'],
+[2,'Структурированные типы данных','массив, запись, множество, файл, очередь, дерево, список'],
+[2,'Нормализованная мантисса (по лекции)','1/q ≤ |m| < 1'],
+[2,'С чего начинают сложение чисел с плавающей запятой','с выравнивания порядков'],
+[2,'При умножении чисел с плавающей запятой порядки','складываются'],
+[3,'Четыре принципа фон Неймана','двоичность, программное управление, однородность памяти, адресность'],
+[3,'Год создания ENIAC','1946'],
+[3,'Первая отечественная ЭВМ (1951, Лебедев)','МЭСМ'],
+[3,'ЭВМ по принципу действия','цифровые, аналоговые, гибридные'],
+[3,'ЭВМ по назначению','универсальные, проблемно-ориентированные, специализированные'],
+[3,'ЭВМ по размерам и мощности','суперкомпьютеры, большие, малые, микрокомпьютеры'],
+[3,'Элементная база I поколения','электронные лампы'],
+[3,'Элементная база II поколения','транзисторы'],
+[3,'Элементная база III поколения','интегральные схемы'],
+[3,'Особенность V поколения','оптоэлектроника и «интеллектуализация»'],
+[4,'Конъюнкция','логическое И (∧): 1 только если оба аргумента 1'],
+[4,'Дизъюнкция','логическое ИЛИ (∨): 0 только если оба аргумента 0'],
+[4,'Исключающее ИЛИ (⊕)','1, когда значения аргументов различны'],
+[4,'Импликация A→B ложна','только при A = 1, B = 0'],
+[4,'Стрелка Пирса','ИЛИ-НЕ'],
+[4,'Штрих Шеффера','И-НЕ'],
+[4,'Закон поглощения','x ∨ (x ∧ y) = x'],
+[4,'Закон склеивания','xy ∨ x¬y = x'],
+[4,'Законы де Моргана','¬(x∨y) = ¬x∧¬y; ¬(x∧y) = ¬x∨¬y'],
+[4,'Свойства алгоритма','массовость, конечность, определённость, детерминированность'],
+[4,'Базовые структуры алгоритмов','линейная, разветвляющаяся, циклическая'],
+[4,'Цикл, который выполнится хотя бы раз','цикл с постусловием'],
+[4,'Перевод 2 ↔ 8','группы по 3 разряда (триады)'],
+[4,'Перевод 2 ↔ 16','группы по 4 разряда (тетрады)'],
+[4,'Оптимальное по затратам аппаратуры основание системы счисления','e ≈ 2,718'],
+[5,'Базовая конфигурация ПК','системный блок, монитор, клавиатура, мышь'],
+[5,'Что делает чипсет','управляет внутренними устройствами материнской платы'],
+[5,'Четыре типа принтеров','матричный, лазерный, светодиодный, струйный'],
+[5,'Трекбол','стационарный манипулятор, шарик крутят ладонью'],
+[5,'Дигитайзер','графический планшет с пером'],
+[5,'Главный параметр звуковой карты','разрядность'],
+[5,'Что хранится в ПЗУ материнской платы','BIOS'],
+[5,'Шаг маски монитора','«зерно» экрана'],
+[5,'Группы периферийных устройств','ввод, вывод, хранение, обмен'],
+[6,'Уровни ПО снизу вверх','базовый, системный, служебный, прикладной'],
+[6,'Базовый уровень ПО','BIOS, «прошит» в ПЗУ'],
+[6,'Драйверы относятся к уровню ПО','системному'],
+[6,'Сколько функций у ОС в лекции','7'],
+[6,'Состав системного ПО','ОС, сервисные программы, инструментальные средства, техобслуживание'],
+[6,'Инструментальные средства','трансляторы, загрузчики, редакторы, отладчики'],
+[6,'Компоненты интегрированного ППП','табличный процессор, текстовый редактор, СУБД, графический редактор, коммуникации'],
+[6,'Утилиты','сервисные программы: архиваторы, дефрагментаторы, антивирусы и др.'],
+[7,'Динамическая память хранит бит в','конденсаторе (нужна регенерация)'],
+[7,'Статическая память хранит бит в','триггере'],
+[7,'Масочное ПЗУ','программируется при изготовлении'],
+[7,'Программируемое ПЗУ','программируется один раз перед установкой'],
+[7,'Флэш-память','энергонезависимая, электрически перепрограммируемая, ячейка — один транзистор'],
+[7,'Характеристики памяти','объём, быстродействие, производительность, достоверность'],
+[7,'CD-R и CD-RW','однократная и многократная запись'],
+[7,'Доступ к ленте и к диску','лента — последовательный, диск — прямой'],
+[7,'Виртуальная память','процессору доступно больше памяти, чем есть физически'],
+[8,'Скорость передачи по каналу','V = I/T, бит/с'],
+[8,'Линия связи, где свет идёт по стеклянному волокну','оптоволоконный кабель'],
+[8,'Две изолированные медные жилы, скрученные вместе','витая пара'],
+[8,'Сотовая связь','территория делится на соты с базовыми станциями'],
+[8,'Клиент','ЭВМ с доступом к ресурсам сервера'],
+[8,'Протокол','единые правила представления, передачи и восприятия данных'],
+[8,'Виды информационных коммуникаций','аудио, видео, аудиторные, печатные, компьютерные'],
+[9,'Число стадий создания ИС по ГОСТ 34.601-90','8'],
+[9,'Первая и последняя стадии создания ИС','формирование требований и сопровождение'],
+[9,'Подсистемы ИС','функциональные и обеспечивающие'],
+[9,'Автоматизированная ИС','человек участвует в работе'],
+[9,'Автоматическая ИС','участие персонала не требуется или эпизодическое'],
+[9,'Настольная (локальная) ИС','все компоненты на одном компьютере'],
+[9,'СППР','система поддержки принятия решений'],
+[9,'Уровни трёхуровневой клиент-серверной архитектуры','клиент, сервер приложений, сервер БД'],
+[9,'Облачная архитектура','виртуализация ресурсов и веб-сервисы (IaaS, PaaS, SaaS)']];
+const DECK=CARDS.map(([t,d],i)=>({id:'c'+i,u:CARDMAP[i],t,d,r:1})).concat(FACTS.map(([u,t,d],i)=>({id:'f'+i,u,t,d,r:0})));
+const QCARDS=Q.map(x=>({id:'q'+x.n,u:x.s,t:x.t,d:x.short,q:1}));
+const SVG={path:'<path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"/>',cards:'<rect x="3.5" y="7.5" width="13" height="13" rx="3"/><path d="M8 3.8h9.2a3.3 3.3 0 0 1 3.3 3.3v9.4"/>',match:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="m14 17.2 2.2 2.3 4.3-4.8"/>',bilety:'<path d="M3.5 6.5h17v3.6a2 2 0 0 0 0 3.8v3.6h-17v-3.6a2 2 0 0 0 0-3.8zM14.5 6.5v11"/>',ref:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zv13"/>',pen:'<path d="m4 20 1-4.5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/>',crown:'<path d="M4.5 18h15l1.5-9.5-5 3.5L12 6l-4 6-5-3.5z"/>',snd:'<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5"/>',flame:'<path d="M12.3 2.5c.8 3.8 5.7 5.7 5.7 11.3a6 6 0 0 1-12 0c0-2.300 1-4 2.200-5 .4 1.500 1.100 2.200 2 2.300C10.700 8.500 10.300 5.500 12.300 2.500z"/>',star:'<path d="m12 2.800 2.800 5.900 6.400.9-4.600 4.500 1.100 6.400L12 17.400l-5.700 3.100 1.100-6.400L2.800 9.600l6.400-.9z"/>'};
+const ico=(n,f)=>`<svg class="i${f?' f':''}" viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
+// кольцо: pct 0..100, радиус r, толщина w
+const ring=(c,r,w,pct,col)=>`<circle class="track" cx="${c}" cy="${c}" r="${r}" stroke="${col}" stroke-width="${w}"/>${pct>0?`<circle class="ring" pathLength="100" cx="${c}" cy="${c}" r="${r}" stroke="${col}" stroke-width="${w}" stroke-dashoffset="${100-Math.min(100,pct)}"/>`:''}`;
+const ICON=['💡','📏','🔢','🖥️','🧮','🔧','💿','💾','📡','🏢'];
+const GENU={1:['Хартли','Шеннон'],2:['Картинка','Звук','Мин. бит'],4:['Перевод систем','Арифметика','Логика'],8:['Передача']};
+const QMAP=[1,1,1,0,1,1,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,4,5,5,6,6,6,7,7,7,7,8,8,8,9,9,9,9];
+const cardsOf=u=>DECK.filter(c=>c.u==u),quizOf=u=>QMAP.map((x,i)=>x==u?i:-1).filter(i=>i>=0);
+const isMast=c=>c.q?!!S.known[c.id.slice(1)]:(S.box[c.id]||0)>=3;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function md(t){let o='',list='',tbl=[],L=t.split('\n');
+ const flush=()=>{if(list){o+=`</${list}>`;list=''}if(tbl.length){const head=!/^(ЦВМ|АВМ|ГВМ|Универсальные|¬|Объём|Сервер)/.test(tbl[0][0]);o+='<div class="tw"><table>'+tbl.map((r,i)=>'<tr>'+r.map(c=>i||!head?`<td>${fmt(c)}</td>`:`<th>${fmt(c)}</th>`).join('')+'</tr>').join('')+'</table></div>';tbl=[]}};
+ for(let i=0;i<L.length;i++){let l=L[i];
+  if(l.startsWith('```')){flush();let b=l.slice(3);while(!b.endsWith('```')&&i<L.length-1)b+='\n'+L[++i];o+='<pre>'+esc(b.replace(/```$/,''))+'</pre>';continue}
+  if(l.startsWith('|')){if(list)flush();tbl.push(l.replace(/^\| ?| ?\|$/g,'').split(' | '));continue}
+  let m=l.match(/^(- |\d+\. )(.*)/);
+  if(m){let k=m[1]=='- '?'ul':'ol';if(list!=k){flush();o+=`<${k}>`;list=k}o+=`<li>${fmt(m[2])}</li>`;continue}
+  flush();if(!l.trim())continue;
+  if(l.startsWith('## '))o+=`<h4>${fmt(l.slice(3))}</h4>`;else if(l.startsWith('+ '))o+=`<div class="ext">${fmt(l.slice(2))}</div>`;else o+=`<p>${fmt(l)}</p>`}
+ flush();return o}
+const knowTxt=n=>S.known[n]?'✓ Знаю':'Отметить: знаю';
+const qBody=x=>`<div class="short"><span class="lbl">Скажи это первым</span>${fmt(x.short)}</div><div class="ans">${md(x.body)}</div><div class="src">Источник: ${x.src}</div><div class="row" style="margin-top:10px"><button class="okb ${S.known[x.n]?'on':''}" data-know="${x.n}">${knowTxt(x.n)}</button></div>`;
+const qCard=(n,label)=>`<details class="card ${S.known[n]?'done':''}" data-q="${n}"><summary><span class="num">${label||n}</span><span>${Q[n-1].t}</span></summary><div class="in"></div></details>`;
+const sol=t=>`<pre>${esc(t[2])}</pre><p><b>Ответ: ${esc(t[3])}</b></p>${t[4]?`<div class="short">${esc(t[4])}</div>`:''}`;
+const tTxt=i=>S.tk[i]?'✓ Билет отработан':'Отметить билет отработанным';
+const tBody=i=>T[i][0].map(n=>qCard(n,'в.'+n)).join('')+`<h3>Задача</h3><p>${esc(T[i][1])}</p><details class="card"><summary>Показать решение (сначала реши сам)</summary><div class="in">${sol(T[i])}</div></details><button class="okb ${S.tk[i]?'on':''}" data-tk="${i}">${tTxt(i)}</button>`;
+$('#bilety').innerHTML='<h2>30 экзаменационных билетов</h2>'+T.map((t,i)=>`<details class="card ${S.tk[i]?'done':''}" data-t="${i}"><summary><span class="num">${i+1}</span><span>${t[0].map(n=>Q[n-1].t).join(' · ')}</span></summary><div class="in"></div></details>`).join('');
+$('#voprosy').innerHTML=`<h2>64 вопроса к экзамену</h2><input class="s" id="find" type="search" placeholder="Поиск: энтропия, кэш, ГОСТ…" aria-label="Поиск по вопросам"><div class="row" style="margin-top:8px"><button id="only">Только невыученные</button></div>`+SEC.map((s,i)=>`<div class="sec"><h3>${s}</h3>${Q.filter(x=>x.s==i).map(x=>qCard(x.n)).join('')}</div>`).join('')+'<p id="none" class="sub" hidden>Ничего не найдено.</p>';
+let only=false;
+function filter(){const v=$('#find').value.toLowerCase().trim();let any=false;$$('#voprosy .sec').forEach(sec=>{let c=0;$$(':scope>details',sec).forEach(d=>{const x=Q[d.dataset.q-1],ok=(!v||(x.t+x.short+x.body).toLowerCase().includes(v))&&(!only||!S.known[x.n]);d.hidden=!ok;if(ok)c++});sec.hidden=!c;any=any||c>0});$('#none').hidden=any}
+function fillD(d){const b=$(':scope>.in',d);if(!b||b.childElementCount)return;if(d.dataset.q)b.innerHTML=qBody(Q[d.dataset.q-1]);else if(d.dataset.t!==undefined)b.innerHTML=tBody(+d.dataset.t)}
+document.addEventListener('toggle',e=>{if(e.target.open)fillD(e.target)},true);
+// текст вставляем до раскрытия, чтобы высота анимировалась сразу до полной
+document.addEventListener('click',e=>{const s=e.target.closest('summary');if(s)fillD(s.parentElement)},true);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const nm={2:'двоичную',8:'восьмеричную',10:'десятичную',16:'шестнадцатеричную'},sb={2:'₂',8:'₈',10:'₁₀',16:'₁₆'};
+const bs=(v,b)=>v.toString(b).toUpperCase().replace('.',',');
+const GEN={
+'Перевод систем':()=>{const f=pick([2,8,10,16]),t=pick([2,8,10,16].filter(x=>x!=f)),v=R(20,500)+pick([0,0,.25,.5,.125,.625]);return{q:`Переведите ${bs(v,f)}${sb[f]} в ${nm[t]} систему.`,a:bs(v,t),h:`В десятичной это ${bs(v,10)}. Целую часть делим на ${t}, дробную умножаем на ${t}.`}},
+'Арифметика':()=>{const b=pick([2,8,16]),op=pick(['+','−','×']);let x=R(10,200),y=R(3,op=='×'?15:120);if(op=='−'&&y>x)[x,y]=[y,x];const r=op=='+'?x+y:op=='−'?x-y:x*y;return{q:`Вычислите: ${bs(x,b)}${sb[b]} ${op} ${bs(y,b)}${sb[b]} (ответ в той же системе).`,a:bs(r,b),h:`Проверка в десятичной: ${x} ${op} ${y} = ${r}.`}},
+'Картинка':()=>{const w=pick([128,256,640,800,1024]),h=pick([64,128,480,600,512]),i=pick([4,8,16,24]),v=w*h*i/8;return{q:`Сколько байт занимает растр ${w}×${h} при ${2**i} цветах?`,a:String(v),h:`${2**i} = 2^${i} → ${i} бит. ${w}·${h}·${i}/8 = ${v}.`}},
+'Звук':()=>{const f=pick([8,16,32,48,64]),i=pick([8,16,24,32]),t=pick([16,32,64,128]),c=pick([1,2]),v=f*1000*i*t*c/8/1024;return{q:`Объём в Кбайтах: ${c==1?'моно':'стерео'}, ${f} кГц, ${i} бит, ${t} с.`,a:bs(v,10),h:`${f*1000}·${i}·${t}·${c} бит, делим на 8 и на 1024.`}},
+'Передача':()=>{const v=pick([1200,2400,9600,12800,19200]),t=pick([20,40,60,90,120,300]);return{q:`Скорость ${v} бит/с. За сколько секунд передадут файл ${v*t/8} байт?`,a:String(t),h:`${v*t/8}·8 = ${v*t} бит; делим на ${v}.`}},
+'Хартли':()=>{const i=R(2,5),k=R(2,8),N=2**i*k;return{q:`Всего ${N} шаров. «Вынут красный» несёт ${i} бит. Сколько красных?`,a:String(k),h:`p = 1/${2**i}; красных ${N}/${2**i}.`}},
+'Шеннон':()=>{const p=pick([[2,4,4],[2,4,8,8],[4,4,4,4],[2,8,8,8,8],[2,4,8,16,16]]),H=p.reduce((s,d)=>s+Math.log2(d)/d,0);return{q:`Энтропия (бит) при вероятностях ${p.map(d=>'1/'+d).join(', ')}?`,a:bs(H,10),h:'H = '+p.map(d=>`1/${d}·${Math.log2(d)}`).join(' + ')+'.'}},
+'Мин. бит':()=>{const N=R(9,500),n=R(5,N),i=Math.ceil(Math.log2(N));return{q:`Участников ${N}, номер кодируется минимальным одинаковым числом бит. Записано ${n} номеров. Объём в битах?`,a:String(n*i),h:`2^${i} = ${2**i} ≥ ${N} → ${i} бит.`}},
+'Логика':()=>{const ex=pick([['¬a ∨ (a∧b)',(a,b)=>!a||b],['(a→b) ∧ a',(a,b)=>a&&b],['a ⊕ (a∨b)',(a,b)=>!a&&b],['¬(a∧b) ∧ (a∨b)',(a,b)=>a!=b],['(a↔b) ∨ a',(a,b)=>a||!b],['¬(a∨b) ∨ b',(a,b)=>!a||b]]),a=[[0,0],[0,1],[1,0],[1,1]].map(([x,y])=>+!!ex[1](!!x,!!y)).join('');return{q:`F = ${ex[0]}. Введите значения для наборов 00, 01, 10, 11 (4 цифры подряд).`,a,h:'Постройте таблицу по действиям: ¬, ∧, ∨, ⊕, →, ↔.'}}};
+let cur,kind='Перевод систем';
+$('#zadachi').innerHTML=`<h2>Тренажёр задач</h2><p class="sub">Новые варианты задач тех типов, что есть в билетах.</p><div class="row">${Object.keys(GEN).map(k=>`<button data-gen="${k}">${k}</button>`).join('')}</div><div class="card"><p id="gq"></p><form id="gf" class="row"><input id="ga" autocomplete="off" aria-label="Ваш ответ" placeholder="Ответ"><button class="pri" type="submit">Проверить</button></form><p id="gr" aria-live="polite"></p><div class="row"><button id="gs">Решение</button><button id="gn">Следующая</button></div></div><h2>Все задачи из билетов</h2>`+T.map((t,i)=>`<details class="card"><summary><span class="num">${i+1}</span><span>${esc(t[1])}</span></summary><div class="in">${sol(t)}</div></details>`).join('');
+function gen(){cur=GEN[kind]();$('#gq').textContent=cur.q;$('#ga').value='';$('#gr').textContent='';$$('[data-gen]').forEach(b=>b.classList.toggle('on',b.dataset.gen==kind))}
+const norm=s=>s.toUpperCase().replace(/\s/g,'').replace(/\./g,',').replace(/А/g,'A').replace(/В/g,'B').replace(/С/g,'C').replace(/Е/g,'E');
+$('#gf').addEventListener('submit',e=>{e.preventDefault();if(!$('#ga').value.trim())return;$('#gr').textContent=norm($('#ga').value)==norm(cur.a)?'✓ Верно!':'✗ Пока неверно, попробуй ещё.'});
+$('#gf button').addEventListener('click',e=>{e.preventDefault();$('#gf').dispatchEvent(new Event('submit',{cancelable:true}))});
+$('#ga').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();$('#gf button').click()}});
+$('#zadachi').addEventListener('click',e=>{const b=e.target;if(b.dataset.gen){kind=b.dataset.gen;gen()}if(b.id=='gn')gen();if(b.id=='gs')$('#gr').textContent=`Ответ: ${cur.a}. ${cur.h}`});
+gen();
+$('#shpora').innerHTML='<h2>Шпаргалка перед экзаменом</h2><div class="card ans">'+md(`## Информация
+\`\`\`Хартли   I = n·log2 m ;  N = 2^i
+Шеннон   H = −Σ p·log2 p
+Событие  i = log2(1/p)
+Получено I = H1 − H2
+Смысл    C = Ic / V\`\`\`
+## Объёмы (1 байт = 8 бит, 1 Кбайт = 1024)
+\`\`\`Текст    V = символы·i ;  N = 2^i
+Картинка V = ширина·высота·i
+Звук     V = f·i·t·каналы
+Видео    V = кадр·кадров/с·t
+Передача V = скорость·t\`\`\`
+## Степени двойки
+\`\`\`2^3=8   2^4=16   2^5=32   2^6=64
+2^7=128 2^8=256  2^10=1024
+2^16=65536  2^20=1048576\`\`\`
+## Тетрады
+\`\`\`0 0000  4 0100  8 1000  C 1100
+1 0001  5 0101  9 1001  D 1101
+2 0010  6 0110  A 1010  E 1110
+3 0011  7 0111  B 1011  F 1111\`\`\``)+'</div><h2>Законы и функции логики</h2><div class="card ans">'+md(Q[34].body)+md(Q[35].body)+'</div><h2>Все 64 ответа коротко</h2>'+Q.map(x=>`<div class="card"><span class="num">${x.n}</span> <b>${x.t}.</b> ${fmt(x.short)}</div>`).join('')+
+`<h2>Внешние источники</h2><div class="card ans"><ul>${[['https://bigenc.ru/c/tsifrovaia-zapis-d4a834','БРЭ: цифровая запись'],['https://habr.com/en/articles/503786','Хабр: дискретизация и квантование'],['https://ipc.susu.ru/49728.html','ЮУрГУ: пути к файлам'],['https://thecode.media/path/','Абсолютный и относительный путь'],['https://urok.1sept.ru/articles/708102/pril8.doc','Поколения ЭВМ'],['https://portal.tpu.ru/SHARED/v/VIR/Met/Tab3/lect4.pdf','ТПУ: поколения ЭВМ'],['https://technav.ieee.org/topic/flash-memory/','IEEE: флэш-память']].map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener" style="color:var(--acc)">${t}</a></li>`).join('')}</ul><p class="sub">Остальные жёлтые блоки — стандартные учебные сведения без отдельной ссылки.</p></div>`;
+function distract(c,key,n=3){const pool=shuf(DECK.filter(x=>x.id!=c.id&&x[key]!=c[key]&&(key=='d'||x.r)));const out=[];for(const x of [...pool.filter(x=>x.u==c.u),...pool.filter(x=>x.u!=c.u)]){if(!out.includes(x[key]))out.push(x[key]);if(out.length==n)break}return out}
+const mcDef=c=>{const o=shuf([c.d,...distract(c,'d')]);return{t:'mc',c:c.id,p:c.t,sub:'Выбери верный ответ',o,a:o.indexOf(c.d),e:c.d}};
+const mcTerm=c=>{const o=shuf([c.t,...distract(c,'t')]);return{t:'mc',c:c.id,p:c.d,sub:'Что это?',o,a:o.indexOf(c.t),e:c.t}};
+const mcAny=c=>c.r?mcTerm(c):mcDef(c);
+const quizStep=i=>{const x=QUIZ[i],o=shuf([1,2,3,4]);return{t:'mc',p:x[0],sub:'Выбери верный ответ',o:o.map(k=>x[k]),a:o.indexOf(1),e:x[1]}};
+const genStep=k=>{const g=GEN[k]();return{t:'type',p:g.q,a:g.a,e:g.a,h:g.h}};
+function matchStep(u,n){let pool=shuf((u<0?DECK:cardsOf(u)).filter(c=>c.d.length<=58&&c.t.length<=48));if(pool.length<n)pool=pool.concat(shuf(DECK.filter(c=>c.d.length<=58&&c.t.length<=48&&!pool.includes(c))));const cs=pool.slice(0,n);return{t:'match',pairs:cs.map(c=>[c.t,c.d]),cs:cs.map(c=>c.id)}}
+const weakFirst=a=>a.map(c=>[c,(S.box[c.id]||0)+Math.random()*1.5]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+function build(u,lv){
+ let st=[];
+ if(u<0){const w=weakFirst(DECK).slice(0,7);st=w.map(mcAny);st.push(matchStep(-1,4));shuf(quizOf(Math.floor(Math.random()*10))).slice(0,2).forEach(i=>st.push(quizStep(i)));const gk=Object.values(GENU).flat();st.push(genStep(gk[Math.floor(Math.random()*gk.length)]),genStep(gk[Math.floor(Math.random()*gk.length)]));return shuf(st)}
+ const w=weakFirst(cardsOf(u)),qs=shuf(quizOf(u)),gs=GENU[u]||[];
+ const gen=n=>Array.from({length:n},()=>genStep(gs[Math.floor(Math.random()*gs.length)]));
+ if(lv==0){w.slice(0,3).forEach(c=>st.push({t:'learn',c},mcDef(c)));st.push(matchStep(u,4));w.slice(3,6).forEach(c=>st.push(mcAny(c)));qs.slice(0,2).forEach(i=>st.push(quizStep(i)))}
+ else if(lv==1){st=[...w.slice(0,3).map(mcDef),...w.slice(3,6).map(mcAny),matchStep(u,4),...qs.slice(0,3).map(quizStep)];st.push(...(gs.length?gen(2):w.slice(6,8).map(mcAny)));st=shuf(st)}
+ else{st=[...(gs.length?gen(3):[]),...qs.slice(0,5).map(quizStep),...w.slice(0,3).map(mcAny),matchStep(u,5)];let k=3;while(st.length<10&&k<w.length)st.push(mcAny(w[k++]));st=shuf(st)}
+ return st}
+let L=null;
+const heart=n=>'❤️'.repeat(Math.max(0,n))+'🤍'.repeat(Math.max(0,5-n));
+let AC=null;
+function beep(ok){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type='sine';const t=AC.currentTime;if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(160,t+.1)}g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.start(t);o.stop(t+.23)}catch(e){}}
+function startLesson(u,lv){L={u,lv,q:build(u,lv),prog:0,hearts:5,ok:0,bad:0,xp:0,sel:null,fb:false,mm:0,mt:0,open:true};L.total=L.q.length;$('#lesson').hidden=false;document.body.classList.add('noscroll');renderL()}
+function closeL(){L=null;$('#lesson').hidden=true;document.body.classList.remove('noscroll');renderAll()}
+const lname=()=>L.u<0?'Повторение слабых мест':`Раздел ${L.u+1} · ${['Знакомство','Практика','Босс-уровень'][L.lv]}`;
+function head(){return `<div class="lh"><button class="x" data-act="quit" aria-label="Выйти из урока">✕</button><div class="pbar" role="progressbar" aria-valuenow="${Math.round(L.prog/L.total*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4,L.prog/L.total*100)}%"></i></div><div class="hh" id="hh" aria-label="Сердца: ${L.hearts}">❤️ ${L.hearts}</div></div>`}
+function renderL(){
+ if(!L)return;if(!L.q.length)return finish();
+ const s=L.q[0];L.sel=null;L.fb=false;L.mt=0;let b='',btn='Проверить',dis=' disabled';
+ if(s.t=='learn'){b=`<div class="lq">Новое понятие</div><div class="lcard"><b>${esc(s.c.t)}</b><p>${esc(s.c.d)}</p></div>`;btn='Понятно';dis=''}
+ else if(s.t=='mc')b=`<div class="lq">${s.sub}</div><h2 class="lp">${esc(s.p)}</h2><div class="opts">${s.o.map((x,i)=>`<button class="opt" data-o="${i}"><span class="k">${i+1}</span><span>${esc(x)}</span></button>`).join('')}</div>`;
+ else if(s.t=='type')b=`<div class="lq">Реши и введи ответ</div><h2 class="lp">${esc(s.p)}</h2><input id="lin" class="lin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Твой ответ" aria-label="Твой ответ">`;
+ else{const l=shuf(s.pairs.map((p,i)=>[i,p[0]])),r=shuf(s.pairs.map((p,i)=>[i,p[1]]));s.m=0;L.pend=null;b=`<div class="lq">Найди пары: термин и определение</div><div class="mcols"><div>${l.map(x=>`<button class="tile" data-s="l" data-k="${x[0]}">${esc(x[1])}</button>`).join('')}</div><div>${r.map(x=>`<button class="tile" data-s="r" data-k="${x[0]}">${esc(x[1])}</button>`).join('')}</div></div>`;btn='Продолжить'}
+ S.ses=JSON.parse(JSON.stringify(L));save();
+ $('#lesson').innerHTML=`${head()}<div class="lbody"><div class="lname">${lname()}</div>${b}</div><div class="lf" id="lf"><button class="gbtn" id="lgo"${dis}>${btn}</button></div>`;
+ const i=$('#lin');if(i)setTimeout(()=>i.focus(),30)}
+function feedback(ok,msg){L.fb=true;const lf=$('#lf');lf.className='lf '+(ok?'good':'bad');const hh=$('#hh');if(hh){hh.textContent='❤️ '+L.hearts;if(!ok)hh.classList.add('hit')}
+ lf.innerHTML=`<div class="fbm"><span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="${ok?'m7.500 12.500 3 3 6-6.500':'m8.500 8.500 7 7M15.500 8.500l-7 7'}"/></svg></span><div class="t"><b>${ok?pick(['Верно!','Отлично!','Так держать!','Точно!']):'Неверно'}</b>${msg?`<div>${msg}</div>`:''}</div></div><button class="gbtn ${ok?'':'red'}" id="lgo">Продолжить</button>`;beep(ok);const g=$('#lgo');g&&g.focus()}
+function bump(s,ok){if(!s.c)return;const k=s.c;S.box[k]=ok?Math.min(4,(S.box[k]||0)+1):0}
+function check(){const s=L.q[0];let ok;
+ if(s.t=='mc'){if(L.sel===null)return;ok=L.sel===s.a;$$('.opt').forEach((o,i)=>{o.disabled=true;if(i==s.a)o.classList.add('good');else if(i==L.sel)o.classList.add('no')})}
+ else{const v=$('#lin').value.trim();if(!v)return;ok=norm(v)==norm(s.a);$('#lin').disabled=true;$('#lin').classList.add(ok?'okin':'noin')}
+ if(ok){if(!s.retry){L.ok++;L.xp+=10}bump(s,1);feedback(true,'')}
+ else{L.hearts--;if(!s.retry)L.bad++;bump(s,0);L.q.push({...s,retry:true});
+  feedback(false,s.t=='type'?`Правильный ответ: <b>${esc(s.a)}</b><br><span class="hint">${esc(s.h||'')}</span>`:`Правильный ответ: <b>${esc(s.e)}</b>`)}}
+function nextL(){const s=L.q.shift();if(!s.retry)L.prog++;if(L.hearts<=0)return fail();renderL()}
+function tileClick(t){if(L.fb||t.classList.contains('ok'))return;const s=L.q[0],side=t.dataset.s;
+ $$(`.tile[data-s="${side}"]`).forEach(x=>x.classList.remove('sel'));t.classList.add('sel');
+ const other=$(`.tile.sel[data-s="${side=='l'?'r':'l'}"]`);if(!other)return;
+ const a=$('.tile.sel[data-s="l"]'),b=$('.tile.sel[data-s="r"]');
+ if(a.dataset.k==b.dataset.k){[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});beep(true);s.m++;if(s.m==s.pairs.length){const c=s.cs;c.forEach(id=>bump({c:id},L.mt==0));if(L.mt==0){L.ok++;L.xp+=10}else{L.bad++;L.xp+=5}feedback(true,'')}}
+ else{L.hearts--;L.mt++;beep(false);[a,b].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),450)});const hh=$('#hh');hh.textContent='❤️ '+L.hearts;hh.classList.add('hit');setTimeout(()=>hh.classList.remove('hit'),500);
+  if(L.hearts<=0){L.fb=true;const lf=$('#lf');lf.className='lf bad';lf.innerHTML='<div class="fbm"><div class="t"><b>Сердца закончились</b></div></div><button class="gbtn red" id="lgo">Продолжить</button>';L.q[0].retry=true}}}
+function finish(){const perfect=L.bad==0;L.xp+=5+(perfect?10:0);const t=today();S.xp+=L.xp;S.xpDay[t]=(S.xpDay[t]||0)+L.xp;touch();let st=perfect?3:L.bad<=2?2:1;
+ if(L.u>=0){const k=L.u+':'+L.lv;S.done[k]=Math.max(S.done[k]||0,st)}S.ses=null;save();
+ const acc=Math.round(L.ok/Math.max(1,L.ok+L.bad)*100);
+ $('#lesson').innerHTML=`<div class="res"><div class="big-e" aria-hidden="true">${perfect?'🏆':'🎉'}</div><h1>Урок пройден!</h1><div class="stars" aria-label="Звёзд: ${st}">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}">★</span>`).join('')}</div><div class="rs"><div><b>+${L.xp}</b>XP</div><div><b>${acc}%</b>точность</div><div><b>${L.hearts}</b>сердец</div></div><p class="sub">${perfect?'Без единой ошибки: бонус +10 XP.':'Ошибки вернулись в конец урока и повторены.'} Серия: ${S.streak} дн.</p></div><div class="lf"><button class="gbtn" data-act="close">Продолжить</button></div>`;confetti()}
+function fail(){S.ses=null;save();$('#lesson').innerHTML=`<div class="res"><div class="big-e" aria-hidden="true">💔</div><h1>Сердца закончились</h1><p class="sub">Это нормально. Загляни в карточки раздела и попробуй ещё раз.</p></div><div class="lf col"><button class="gbtn" data-act="retry">Попробовать снова</button><button class="gbtn ghost2" data-act="close">К разделам</button></div>`}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const w=$('#lesson');for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=pick(['🎉','⭐','✨','🟢','🔵']);s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;font-size:${14+Math.random()*14}px`;w.appendChild(s)}}
+const TABS=['path','cards','match','bilety','ref'];
+let TAB='path',REF='voprosy';
+function go(t){if(!TABS.includes(t))t='path';TAB=t;TABS.forEach(x=>$('#'+x).hidden=x!=t);$$('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab==t);b.setAttribute('aria-current',b.dataset.tab==t?'page':'false')});S.tab=t;save();renderAll();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+function renderAll(){chips();if(TAB=='path')renderPath();if(TAB=='cards')renderCards();if(TAB=='match')renderMatch()}
+let shownXp=null;
+function chips(){$('#chS').innerHTML=ico('flame',1)+liveStreak();const x=$('#chX');if(shownXp===null||!$('span',x))x.innerHTML=ico('star',1)+`<span>${S.xp}</span>`;else if(shownXp!=S.xp)count($('span',x),shownXp,S.xp);shownXp=S.xp;$('#chM').innerHTML=ico(S.mute?'mute':'snd')}
+const HUE=i=>i*36+130;
+function renderPath(){
+ const dayXp=S.xpDay[today()]||0,goal=(S.p&&S.p.goal)||50,lessons=[].concat(...UNITS_L());const left=lessons.filter(k=>!S.done[k]).length;
+ let days=null;if(S.date){const a=new Date(S.date+'T00:00'),b=new Date();b.setHours(0,0,0,0);days=Math.round((a-b)/864e5)}
+ const mastered=DECK.filter(isMast).length;
+ const dn=lessons.length-left,R1='var(--r1)',R2='var(--r2)',R3='var(--r3)';
+ const plan=days>0?(left?`Чтобы успеть, проходи по ${Math.ceil(left/Math.max(1,days-1))} ур. в день.`:'Все уроки пройдены, повторяй слабые места.'):days===0?'Экзамен сегодня. Удачи!':days===null?'Укажи дату, и я посчитаю, сколько уроков проходить в день.':'';
+ let h=`<div class="lead"><div class="card rings"><svg viewBox="0 0 120 120" aria-hidden="true">${ring(60,52,13,dayXp/goal*100,R1)}${ring(60,37,13,dn/lessons.length*100,R2)}${ring(60,22,13,mastered/DECK.length*100,R3)}</svg><div class="leg"><div style="--c:${R1}"><small>Сегодня</small><b><em>${dayXp}</em> <span>из ${goal} XP</span></b></div><div style="--c:${R2}"><small>Уроки</small><b><em>${dn}</em> <span>из ${lessons.length}</span></b></div><div style="--c:${R3}"><small>Термины</small><b><em>${mastered}</em> <span>из ${DECK.length}</span></b></div></div></div>
+ <div class="card side"><div class="row sb"><label for="dt"><b>Дата экзамена</b></label><input type="date" id="dt" value="${S.date}"></div>${days>0?`<div class="big" style="font-size:34px;margin-top:10px">Дней: ${days}</div>`:''}${plan?`<p class="sub" style="margin:6px 0 0">${plan}</p>`:''}</div></div>
+ <button class="gbtn wide ${S.ses?'ghost2':''}" data-review="1">Повторить слабые места</button><p class="sub note">${dayXp>=goal?'Цель на сегодня выполнена.':S.last==today()?'Серия на сегодня сохранена.':'Пройди один урок, чтобы сохранить серию.'}</p><div class="units">`;
+ const next=lessons.find(k=>!S.done[k]);
+ UNITS().forEach(u=>{const cs=cardsOf(u.i),m=cs.filter(isMast).length;
+  h+=`<section class="unit card" style="--h:${HUE(u.i)}"><div class="uh"><span class="ui" aria-hidden="true">${ICON[u.i]}</span><div><small>Раздел ${u.i+1}</small><b>${u.n}</b></div><button class="gh" data-setc="${u.i}">Карточки</button></div><div class="nodes">${[0,1,2].map(l=>{const st=S.done[u.i+':'+l]||0;return `<div class="nw"><button class="node ${next==u.i+':'+l?'next':''}" data-start="${u.i},${l}" aria-label="Раздел ${u.i+1}, ${['знакомство','практика','босс-уровень'][l]}${st?', звёзд '+st+' из 3':''}"><svg viewBox="0 0 76 76" aria-hidden="true">${ring(38,34.5,5,st/3*100,'var(--hh)')}</svg><span class="g">${ico(['ref','pen','crown'][l])}</span></button><small>${['Знакомство','Практика','Босс'][l]}</small></div>`}).join('')}</div><div class="ubar" title="Освоено терминов: ${m} из ${cs.length}"><i style="width:${m/cs.length*100}%"></i></div></section>`});
+ h+='</div>';
+ $('#path').innerHTML=h}
+const UNITS=()=>SEC.map((n,i)=>({i,n}));
+const UNITS_L=()=>SEC.map((n,i)=>[0,1,2].map(l=>i+':'+l));
+// ---------- карточки
+let CS={key:'all',i:0,flip:false,only:false,sh:false,list:[],kn:0,ln:0};
+const setList=key=>key=='q'?QCARDS:key=='all'?DECK:key=='star'?[...DECK,...QCARDS].filter(c=>S.star[c.id]):cardsOf(+key);
+const setSel=(id,cur)=>`<select id="${id}" aria-label="Набор карточек"><option value="all"${cur=='all'?' selected':''}>Все термины (${DECK.length})</option><option value="q"${cur=='q'?' selected':''}>64 вопроса к экзамену</option><option value="star"${cur=='star'?' selected':''}>★ Избранные</option>${SEC.map((n,i)=>`<option value="${i}"${cur==i?' selected':''}>Раздел ${i+1}: ${n} (${cardsOf(i).length})</option>`).join('')}</select>`;
+function rebuild(){let l=setList(CS.key);if(CS.only)l=l.filter(c=>!isMast(c));CS.list=CS.sh?shuf(l):l;CS.i=0;CS.flip=false;CS.kn=0;CS.ln=0}
+function renderCards(){if(!CS.list.length&&CS.i==0&&CS.kn+CS.ln==0)rebuild();
+ S.cs={key:CS.key,i:CS.i,only:CS.only,sh:CS.sh,kn:CS.kn,ln:CS.ln,ids:CS.list.map(c=>c.id),miss:(CS.miss||[]).map(c=>c.id)};save();
+ const c=CS.list[CS.i],n=CS.list.length;let body;
+ if(!n)body='<div class="card center"><p>В этом наборе пусто (или всё освоено).</p><button data-cact="all">Показать все карточки</button></div>';
+ else if(CS.i>=n)body=`<div class="card center"><div class="big-e">🎉</div><h3>Круг пройден</h3><p>Знаю: <b>${CS.kn}</b> · Учу: <b>${CS.ln}</b></p><div class="row c"><button class="pri" data-cact="again">Ещё раз</button><button data-cact="only">Только то, что ещё учу</button></div></div>`;
+ else body=`<div class="fcw"><div class="fc ${CS.flip?'flip':''} ${c.q?'long':''}" id="fcard" data-cact="flip" role="button" tabindex="0" aria-label="Карточка. Нажми, чтобы перевернуть"><div class="face"><small>Термин</small><div>${esc(c.t)}</div></div><div class="face back"><small>Определение</small><div>${esc(c.d)}</div></div></div></div>
+ <div class="row c ctl"><button class="no" data-cact="learn">Ещё учу</button><button data-cact="star" aria-label="Избранное" aria-pressed="${!!S.star[c.id]}">${S.star[c.id]?'★':'☆'}</button><button class="yes" data-cact="know">Знаю</button></div><p class="sub c">Нажми, чтобы перевернуть. Смахни вправо, если знаешь, влево, если ещё учишь.</p>`;
+ $('#cards').innerHTML=`<h2>Карточки</h2><div class="row">${setSel('cset',CS.key)}<button id="csh" class="${CS.sh?'on':''}" data-cact="shuf">Перемешать</button><button class="${CS.only?'on':''}" data-cact="onlyu">Только неосвоенные</button></div>${n?`<div class="bar" style="margin:12px 0"><i style="width:${Math.min(100,CS.i/n*100)}%"></i></div><div class="row sb sub"><span>${Math.min(CS.i+1,n)} / ${n}</span><span>Знаю ${CS.kn} · Учу ${CS.ln}</span></div>`:''}${body}`}
+function cardAct(a){const c=CS.list[CS.i];
+ if(a=='flip'){if(c){CS.flip=!CS.flip;$('#fcard').classList.toggle('flip',CS.flip)}return}
+ else if(a=='know'&&c){c.q?S.known[c.id.slice(1)]=true:S.box[c.id]=Math.min(4,(S.box[c.id]||0)+2);CS.kn++;CS.i++;CS.flip=false;touch()}
+ else if(a=='learn'&&c){c.q?delete S.known[c.id.slice(1)]:S.box[c.id]=0;CS.ln++;CS.i++;CS.flip=false;CS.miss=(CS.miss||[]).concat(c)}
+ else if(a=='star'&&c){S.star[c.id]=!S.star[c.id]}
+ else if(a=='shuf'){CS.sh=!CS.sh;rebuild()}
+ else if(a=='onlyu'){CS.only=!CS.only;rebuild()}
+ else if(a=='again'){rebuild()}
+ else if(a=='only'){CS.list=shuf(CS.miss||[]);CS.miss=[];CS.i=0;CS.kn=0;CS.ln=0;CS.flip=false}
+ else if(a=='all'){CS.only=false;rebuild()}
+ save();chips();renderCards()}
+// ---------- подбор
+let M={key:'all',tiles:[],sel:null,done:0,t0:0,pen:0,tm:null,fin:false,started:false};
+function newMatch(){clearInterval(M.tm);let pool=shuf(setList(M.key).filter(c=>c.d.length<=62&&c.t.length<=50));if(pool.length<6)pool=pool.concat(shuf(DECK.filter(c=>c.d.length<=62&&c.t.length<=50&&!pool.includes(c))));
+ const ps=pool.slice(0,6);M.tiles=shuf(ps.flatMap((c,i)=>[{k:i,s:c.t},{k:i,s:c.d}]));M.sel=null;M.done=0;M.pen=0;M.fin=false;M.started=false;M.gone={};M.deal=true}
+function renderMatch(){if(!M.tiles.length)newMatch();
+ $('#match').innerHTML=`<h2>Подбор</h2><p class="sub">Соедини термин с определением как можно быстрее. Ошибка добавляет 1 секунду.</p><div class="row">${setSel('mset',M.key)}<button class="pri" data-mact="new">Заново</button></div>
+ <div class="row sb" style="margin:12px 0"><b id="mtime" class="big" style="font-size:24px">0,0 с</b><span class="sub" style="margin:0">Рекорд: ${S.best[M.key]?(S.best[M.key]/1000).toFixed(1).replace('.',',')+' с':'—'}</span></div>
+ ${M.fin?`<div class="card center"><div class="big-e">⚡</div><h3>${(M.fin/1000).toFixed(1).replace('.',',')} с</h3><p>${M.fin==S.best[M.key]?'Новый рекорд!':'Попробуй побить рекорд'}</p><button class="pri" data-mact="new">Играть ещё</button></div>`:`<div class="mgrid${M.deal?' deal':''}">${M.tiles.map((t,i)=>`<button lang="ru" class="mt ${M.gone[i]?'gone':''} ${M.sel===i?'sel':''}" data-mi="${i}" style="--n:${i}" ${M.gone[i]?'disabled':''}>${esc(t.s)}</button>`).join('')}</div>`}`;M.deal=false;mtick()}
+function mtick(){const e=$('#mtime');if(e&&M.started&&!M.fin)e.textContent=(((Date.now()-M.t0)+M.pen)/1000).toFixed(1).replace('.',',')+' с'}
+function matchClick(i){if(M.fin||M.gone[i])return;if(!M.started){M.started=true;M.t0=Date.now();M.tm=setInterval(mtick,100)}
+ if(M.sel===null||M.sel===i){M.sel=M.sel===i?null:i;return renderMatch()}
+ const a=M.tiles[M.sel],b=M.tiles[i];
+ if(a.k==b.k&&a.s!=b.s){M.gone[M.sel]=M.gone[i]=1;M.done++;M.sel=null;beep(true);
+  if(M.done==6){clearInterval(M.tm);M.fin=Date.now()-M.t0+M.pen;if(!S.best[M.key]||M.fin<S.best[M.key])S.best[M.key]=M.fin;touch();save()}}
+ else{M.pen+=1000;beep(false);const j=M.sel;M.sel=null;renderMatch();[j,i].forEach(x=>{const el=$(`[data-mi="${x}"]`);el&&el.classList.add('no')});return}
+ renderMatch()}
+// ---------- билеты
+function drawTicket(){const i=Math.floor(Math.random()*30);window.mockEnd=Date.now()+18e5;$('#mock').innerHTML=`<div class="card"><div class="row sb"><b>Билет № ${i+1}</b><span class="num" id="mt">30:00</span></div><p class="sub">Ответь вслух, потом проверь по тексту. Время условное.</p>${tBody(i)}</div>`}
+setInterval(()=>{const e=$('#mt');if(e&&window.mockEnd){const s=Math.max(0,Math.round((mockEnd-Date.now())/1000));e.textContent=Math.floor(s/60)+':'+pad(s%60)}},1000);
+$('#bilety').insertAdjacentHTML('afterbegin','<button class="gbtn wide" data-act="draw">Вытянуть случайный билет</button><div id="mock"></div>');
+// ---------- справочник
+$('#ref').insertAdjacentHTML('afterbegin','<div class="seg" role="tablist"><button data-ref="voprosy">Вопросы</button><button data-ref="zadachi">Задачи</button><button data-ref="shpora">Шпаргалка</button></div>');
+function refGo(r){REF=r;['voprosy','zadachi','shpora'].forEach(x=>$('#'+x).hidden=x!=r);$$('[data-ref]').forEach(b=>b.classList.toggle('on',b.dataset.ref==r))}
+// ---------- события
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-cact]');if(!b)return;const d=b.dataset;
+ if(d.tab)go(d.tab);
+ if(d.start){const[u,l]=d.start.split(',').map(Number);startLesson(u,l)}
+ if(d.review)startLesson(-1,0);
+ if(d.setc!==undefined){CS.key=d.setc;CS.list=[];CS.i=0;CS.kn=CS.ln=0;go('cards')}
+ if(d.act=='quit'){const m=$('#qm');m?m.remove():$('#lesson').insertAdjacentHTML('beforeend','<div class="modal" id="qm"><div class="mc"><h3>Выйти из урока?</h3><p>Урок сохранится, его можно будет продолжить на вкладке «Учиться».</p><button class="gbtn" data-act="stay">Остаться</button><button class="gbtn ghost2" data-act="close">Выйти</button></div></div>')}
+ if(d.act=='stay'){$('#qm')&&$('#qm').remove()}
+ if(d.act=='close')closeL();
+ if(d.act=='retry'){const{u,lv}=L;startLesson(u,lv)}
+ if(d.act=='draw')drawTicket();
+ if(b.id=='lgo'&&L){const s=L.q[0];if(s.t=='learn'||(s.t=='match'&&L.fb)||L.fb)nextL();else check()}
+ if(d.o!==undefined&&L&&!L.fb){L.sel=+d.o;$$('.opt').forEach(x=>x.classList.toggle('sel',x==b));$('#lgo').disabled=false}
+ if(b.classList.contains('tile')&&L)tileClick(b);
+ if(d.cact)cardAct(d.cact);
+ if(d.mact=='new'){newMatch();renderMatch()}
+ if(d.mi!==undefined)matchClick(+d.mi);
+ if(b.id=='chM'||b.id=='chM2'){S.mute=!S.mute;save();chips()}
+ if(d.ref)refGo(d.ref);
+ if(d.know){const n=+d.know;S.known[n]=!S.known[n];save();$$(`[data-know="${n}"]`).forEach(x=>{x.classList.toggle('on',S.known[n]);x.textContent=knowTxt(n)});$$(`details[data-q="${n}"]`).forEach(x=>x.classList.toggle('done',S.known[n]))}
+ if(d.tk!==undefined){const i=+d.tk;S.tk[i]=!S.tk[i];save();$$(`[data-tk="${i}"]`).forEach(x=>{x.classList.toggle('on',S.tk[i]);x.textContent=tTxt(i)});$$(`details[data-t="${i}"]`).forEach(x=>x.classList.toggle('done',S.tk[i]))}
+ if(b.id=='only'){only=!only;b.classList.toggle('on',only);filter()}});
+document.addEventListener('input',e=>{if(e.target.id=='lin'&&!L.fb){$('#lgo').disabled=!e.target.value.trim()}if(e.target.id=='find')filter()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='dt'){S.date=t.value;save();renderPath()}if(t.id=='cset'){CS.key=t.value;rebuild();renderCards()}if(t.id=='mset'){M.key=t.value;newMatch();renderMatch()}});
+document.addEventListener('keydown',e=>{
+ if(L&&!$('#lesson').hidden){const s=L.q&&L.q[0];if(e.key=='Enter'){const g=$('#lgo');if(g&&!g.disabled){e.preventDefault();g.click()}}
+  else if(s&&s.t=='mc'&&!L.fb&&/^[1-4]$/.test(e.key)){const o=$(`.opt[data-o="${e.key-1}"]`);o&&o.click()}return}
+ if(TAB=='cards'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){if(e.key==' '||e.key=='Spacebar'){e.preventDefault();cardAct('flip')}else if(e.key=='ArrowRight')cardAct('know');else if(e.key=='ArrowLeft')cardAct('learn')}});
+let sx=null,dragged=false;document.addEventListener('pointerdown',e=>{dragged=false;sx=e.isPrimary&&e.target.closest('#fcard')?e.clientX:null});
+document.addEventListener('pointermove',e=>{if(sx===null)return;DX=e.clientX-sx;if(Math.abs(DX)>8)dragged=true;if(dragged)$('.fcw').style.transform=`translateX(${DX}px) rotate(${DX/28}deg)`});
+const dropCard=()=>{const w=$('.fcw');if(w&&w.style.transform){anim(w,[{transform:w.style.transform},{transform:'none'}],{easing:SPR});w.style.transform=''}DX=0};
+document.addEventListener('pointercancel',()=>{if(sx!==null){sx=null;dropCard()}});
+document.addEventListener('click',e=>{if(dragged&&e.detail){dragged=false;if(e.target.closest('#cards')){e.stopPropagation();e.preventDefault()}}},true);
+document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>70){e.preventDefault();cardAct(dx>0?'know':'learn')}else dropCard()});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+// ---------- резервная копия статистики
+const _rp=renderPath;renderPath=function(){_rp();$('#path').insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:22px"><b>Моя статистика</b><p class="sub" style="margin:6px 0">XP: ${S.xp} · серия: ${liveStreak()} дн. · уроков: ${Object.keys(S.done).length}/30 · освоено терминов: ${DECK.filter(isMast).length}/${DECK.length}</p><p class="sub" style="margin:0 0 10px">Профиль и прогресс хранятся в этом браузере. Сохрани копию файлом, чтобы перенести на другое устройство или не потерять при очистке данных.</p><div class="row"><button data-bk="exp">Сохранить копию</button><button data-bk="imp">Загрузить копию</button><button data-bk="rst">Сбросить прогресс</button></div><input type="file" id="bkf" accept=".json,application/json" hidden></div>`)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;const k=b.dataset.bk;
+ if(k=='exp'){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='informatika-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+ if(k=='imp')$('#bkf').click();
+ if(k=='rst'&&b.dataset.sure){try{localStorage.removeItem('inf-exam-v2');localStorage.removeItem('inf-exam-v1')}catch(x){}location.reload()}
+ else if(k=='rst'){b.dataset.sure=1;b.textContent='Точно сбросить? Нажми ещё раз'}});
+document.addEventListener('change',e=>{if(e.target.id!='bkf')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(typeof o!='object'||!('xp' in o))throw 0;S=Object.assign(BLANK(),o);if(S.p&&S.p.set)shareProfile(S.p);else adoptProfile(S);restoreCards();save();renderAll()}catch(x){alert('Не удалось прочитать файл копии')}})});
+// ---------- профиль, продолжение урока, место в карточках
+const escA=s=>esc(String(s)).replace(/"/g,'&quot;');
+let PEDIT=false;adoptProfile(S);
+function profileHtml(){
+ const p=S.p||{},warn=saveOk?'':'<p class="sub" style="margin:8px 0 0;color:var(--bad)">Браузер запрещает сохранять данные (например, приватное окно). Прогресс пропадёт после закрытия.</p>';
+ if(PEDIT||!p.set)return `<form class="card" id="pform"><b>${p.set?'Мой профиль':'Давай познакомимся'}</b><p class="sub" style="margin:4px 0 10px">Данные остаются только в этом браузере и никуда не отправляются.</p>
+ <div class="pf"><label>Имя<input name="name" maxlength="40" autocomplete="given-name" value="${escA(p.name||'')}"></label><label>Группа<input name="group" maxlength="30" autocomplete="off" value="${escA(p.group||'')}"></label><label>Цель в день<select name="goal">${[20,50,100,150].map(g=>`<option value="${g}"${g==(p.goal||50)?' selected':''}>${g} XP</option>`).join('')}</select></label></div>
+ <button class="gbtn" type="submit" style="margin-top:12px">Сохранить</button>${warn}</form>`;
+ return `<div class="hello"><div><h1>Привет${p.name?', '+esc(p.name):''}!</h1>${p.group?`<p class="sub">Группа ${esc(p.group)}</p>`:''}${warn}</div><button data-prof="edit">Изменить</button></div>`}
+function resumeHtml(){const s=S.ses;if(!s||!s.q||!s.q.length)return '';
+ const n=s.u<0?'Повторение слабых мест':`Раздел ${s.u+1} · ${['Знакомство','Практика','Босс-уровень'][s.lv]}`;
+ return `<button class="gbtn wide" data-prof="resume">Продолжить: ${n} (${s.prog} из ${s.total})</button>`}
+const _pp=renderPath;renderPath=function(){_pp();$('#path').insertAdjacentHTML('afterbegin',profileHtml()+resumeHtml())};
+document.addEventListener('submit',e=>{if(e.target.id!='pform')return;e.preventDefault();const f=new FormData(e.target);
+ S.p={set:true,name:f.get('name').trim(),group:f.get('group').trim(),goal:+f.get('goal')||50};PEDIT=false;shareProfile(S.p);save();renderPath()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prof]');if(!b)return;
+ if(b.dataset.prof=='edit'){PEDIT=true;renderPath();$('#pform input').focus()}
+ if(b.dataset.prof=='resume'&&S.ses){L=JSON.parse(JSON.stringify(S.ses));openSheet(()=>{$('#lesson').hidden=false;document.body.classList.add('noscroll');renderL()})}});
+function restoreCards(){const c=S.cs;if(!c||!Array.isArray(c.ids))return;const by={};[...DECK,...QCARDS].forEach(x=>by[x.id]=x);const get=a=>(a||[]).map(i=>by[i]).filter(Boolean);
+ Object.assign(CS,{key:c.key,i:c.i,only:c.only,sh:c.sh,kn:c.kn,ln:c.ln,list:get(c.ids),miss:get(c.miss),flip:false})}
+// другая вкладка сохранила прогресс: берём свежие данные, чтобы не затереть их старыми
+addEventListener('storage',e=>{if(e.key!='inf-exam-v2'||!e.newValue)return;try{S=Object.assign(BLANK(),JSON.parse(e.newValue))}catch(x){return}chips();if(TAB=='path'&&!L&&!$('#pform'))renderPath()});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+// ---------- анимации (Web Animations). При «Уменьшении движения» в системе отключаются
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const OUT='cubic-bezier(.22,1,.36,1)',SPR='cubic-bezier(.34,1.4,.5,1)';
+const anim=(el,k,o)=>{if(!el||RM.matches||!el.animate)return;el.animate(k,{duration:500,easing:OUT,...o})};
+// копия элемента, которая доигрывает уход, пока под ней уже новое состояние
+function ghost(el,k,o){if(!el||RM.matches)return;const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.removeAttribute('id');$$('[id]',g).forEach(x=>x.removeAttribute('id'));$$('.cf',g).forEach(x=>x.remove());g.classList.add('ghost');g.setAttribute('aria-hidden','true');g.inert=true;
+ g.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:30;transform:none;right:auto;bottom:auto`;document.body.appendChild(g);
+ const d=(o&&o.duration)||450;g.animate(k,{duration:d,easing:OUT,fill:'forwards',...o});setTimeout(()=>g.remove(),d)}
+function enter(el){if(!el)return;clearTimeout(el._t);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');el._t=setTimeout(()=>el.classList.remove('enter'),1100)}
+function count(el,from,to,f=x=>x){if(!el)return;if(RM.matches||from==to||document.hidden){el.textContent=f(to);return}const t0=performance.now(),id=el._c=(el._c||0)+1;const step=t=>{if(el._c!=id)return;const p=Math.min(1,Math.max(0,(t-t0)/900)),e=1-Math.pow(1-p,4);el.textContent=f(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// кольца рисуем покадрово: анимация stroke-dashoffset через CSS/WAAPI местами не перерисовывалась
+function drawRing(c,delay){if(RM.matches||document.hidden)return;const end=+c.getAttribute('stroke-dashoffset'),set=v=>c.setAttribute('stroke-dashoffset',v),t0=performance.now()+delay;c.style.opacity=0;let fin=false;
+ const step=t=>{if(fin)return;const p=(t-t0)/1300;if(p>=0){c.style.opacity='';set(100-(100-end)*(1-Math.pow(1-Math.min(1,p),4)))}if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+ setTimeout(()=>{fin=true;c.style.opacity='';set(end)},delay+1350)}
+const drawRings=root=>{$$('.ring',root).forEach((c,i)=>drawRing(c,120+i*90));$$('.bar i,.ubar i',root).forEach(b=>anim(b,[{width:0},{width:b.style.width}],{duration:1000,delay:150,fill:'backwards'}))};
+let IO=null;
+function pathMotion(){enter($('#path'));drawRings($('.lead'));$$('.leg b em').forEach(e=>count(e,0,+e.textContent));
+ if(IO)IO.disconnect();if(RM.matches||!window.IntersectionObserver)return;
+ IO=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{IO.unobserve(e.target);anim(e.target,[{opacity:0,transform:'translateY(36px) scale(.97)'},{opacity:1,transform:'none'}],{duration:700,delay:i*70,fill:'backwards'});drawRings(e.target)}));
+ $$('.unit').forEach(u=>IO.observe(u))}
+// вкладки
+const pill=(root,i)=>{const p=$('.pill',root);if(p)p.style.transform=`translateX(${i*100}%)`};
+const _go=go;go=function(t){_go(t);pill($('.bot'),TABS.indexOf(TAB));if(TAB=='path')pathMotion();else enter($('#'+TAB))};
+const _ref=refGo;refGo=function(r){_ref(r);pill($('.seg'),['voprosy','zadachi','shpora'].indexOf(r));enter($('#'+r))};
+// урок: лист снизу, плавная полоса, счётчики
+let lastW=0,sheetUp=false;
+const _rl=renderL;renderL=function(){const opening=$('#lesson').hidden||sheetUp;_rl();if(!L)return;
+ const b=$('.pbar i');if(b){anim(b,[{width:(opening?0:lastW)+'%'},{width:b.style.width}],{duration:700});lastW=parseFloat(b.style.width)}};
+function openSheet(f){lastW=0;sheetUp=true;f();sheetUp=false;anim($('#lesson'),[{transform:'translateY(100%)'},{transform:'none'}],{duration:600})}
+const _sl=startLesson;startLesson=function(u,lv){const was=!$('#lesson').hidden;if(was)_sl(u,lv);else openSheet(()=>_sl(u,lv))};
+const _cl=closeL;closeL=function(){ghost($('#lesson'),[{transform:'none'},{transform:'translateY(100%)'}],{duration:500});_cl();if(TAB=='path')pathMotion()};
+const _fin=finish;finish=function(){_fin();count($('.rs b'),0,L.xp,x=>'+'+x)};
+confetti=function(){if(RM.matches)return;const w=$('#lesson'),C=['#ff375f','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2'];for(let i=0;i<60;i++){const s=document.createElement('span');s.className='cf';s.style.cssText=`left:${Math.random()*100}%;background:${pick(C)};--dx:${Math.random()*160-80}px;--rot:${Math.random()*900-450}deg;animation-delay:${.25+Math.random()*.9}s`;w.appendChild(s);setTimeout(()=>s.remove(),4200)}};
+// карточки: улетают в сторону ответа
+let DX=0;
+const _ca=cardAct;cardAct=function(a){const w=$('.fcw'),side=a=='know'?1:a=='learn'?-1:0,from=DX;DX=0;
+ if(side&&w){w.style.transform='';ghost(w,[{transform:`translateX(${from}px) rotate(${from/28}deg)`,opacity:1},{transform:`translateX(${side*Math.max(420,innerWidth*.6)}px) rotate(${side*16}deg)`,opacity:0}],{duration:480,easing:'cubic-bezier(.4,.1,.7,1)'})}
+ const bw=$('#cards .bar i'),pw=bw?bw.style.width:0;_ca(a);
+ if(side&&w){anim($('.fcw')||$('#cards .card'),[{transform:'scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:SPR});const b=$('#cards .bar i');if(b)anim(b,[{width:pw},{width:b.style.width}])}
+ if(a=='star')anim($('[data-cact=star]'),[{transform:'scale(.6)'},{transform:'scale(1.3)'},{transform:'none'}],{duration:450});
+ if(/shuf|only|again|all/.test(a))anim($('.fcw')||$('#cards .card'),[{transform:'rotateX(-18deg) scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:600})};
+// подбор: пары растворяются
+const _mc=matchClick;matchClick=function(i){const j=M.sel,els=[j,i].filter(x=>x!==null).map(x=>$(`[data-mi="${x}"]`)),was=!!M.gone[i],pre=els.map(e=>e&&e.getBoundingClientRect());
+ const copies=els.map(e=>e&&e.cloneNode(true));_mc(i);
+ if(!was&&M.gone[i])copies.forEach((c,n)=>{if(!c||RM.matches)return;const r=pre[n];c.removeAttribute('data-mi');c.className='mt ghost';c.inert=true;c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:9;background:var(--oks);box-shadow:inset 0 0 0 2px var(--ok)`;document.body.appendChild(c);c.animate([{transform:'none',opacity:1},{transform:'scale(1.08)',opacity:1,offset:.35},{transform:'scale(.7)',opacity:0}],{duration:480,easing:'ease-out',fill:'forwards'});setTimeout(()=>c.remove(),480)});
+ else if(M.sel===i)anim($(`[data-mi="${i}"]`),[{transform:'scale(.94)'},{transform:'none'}],{duration:350,easing:SPR});
+ if(M.fin)anim($('#match .card'),[{transform:'scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:SPR})};
+// мелочи: ответ в тренажёре, отметки «знаю», билет
+$('#gf').addEventListener('submit',()=>{const g=$('#gr'),ok=g.textContent.startsWith('✓');anim(ok?g:$('#ga'),ok?[{transform:'scale(.8)',opacity:0},{transform:'none',opacity:1}]:[{transform:'none'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:420})});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.know||b.dataset.tk!==undefined)anim(b,[{transform:'scale(.92)'},{transform:'scale(1.05)'},{transform:'none'}],{duration:420});
+ if(b.dataset.act=='draw')anim($('#mock .card'),[{transform:'translateY(-30px) rotateX(-35deg) scale(.95)',opacity:0},{transform:'none',opacity:1}],{duration:750});
+ if(b.dataset.gen||b.id=='gn')anim($('#gq'),[{opacity:0,transform:'translateX(30px)'},{opacity:1,transform:'none'}])});
+$('.seg').insertAdjacentHTML('afterbegin','<i class="pill"></i>');
+$$('.bot button').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.tab)));
+// ---------- старт
+restoreCards();
+_ref('voprosy');
+go(location.hash.slice(1)||S.tab);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<title>Матан: подготовка к экзамену</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../shared.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="../shared.js"></script><script defer src="ui.js"></script><script defer src="data.js"></script><script defer src="app.js"></script>
+</head><body>
+<div class="app">
+<header class="top"><nav class="subj" aria-label="Предмет"><a href="../informatika/">Информатика</a><a href="../matan/" aria-current="page">Матан</a></nav><span class="chip" id="chS" title="Серия дней"></span><span class="chip" id="chX" title="Очки опыта"></span></header>
+<main><section id="path"></section><section id="cards" hidden></section><section id="match" hidden></section><section id="exam" hidden></section><section id="me" hidden></section></main>
+<nav class="bot" aria-label="Разделы"><div><i class="pill"></i><button data-tab="path">Учиться</button><button data-tab="cards">Карточки</button><button data-tab="match">Пары</button><button data-tab="exam">Экзамен</button><button data-tab="me">Успехи</button></div></nav>
+<div class="lesson" id="lesson" hidden></div>
+</div>
+</body></html>

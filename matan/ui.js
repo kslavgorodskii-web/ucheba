@@ -1,0 +1,23 @@
+// общие помощники: выбор элементов, иконки, кольца, анимации
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const SVG={path:'<path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"/>',cards:'<rect x="3.5" y="7.5" width="13" height="13" rx="3"/><path d="M8 3.8h9.2a3.3 3.3 0 0 1 3.3 3.3v9.4"/>',match:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="m14 17.2 2.2 2.3 4.3-4.8"/>',bilety:'<path d="M3.5 6.5h17v3.6a2 2 0 0 0 0 3.8v3.6h-17v-3.6a2 2 0 0 0 0-3.8zM14.5 6.5v11"/>',ref:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zv13"/>',pen:'<path d="m4 20 1-4.5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/>',crown:'<path d="M4.5 18h15l1.5-9.5-5 3.5L12 6l-4 6-5-3.5z"/>',snd:'<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5"/>',flame:'<path d="M12.3 2.5c.8 3.8 5.7 5.7 5.7 11.3a6 6 0 0 1-12 0c0-2.300 1-4 2.200-5 .4 1.500 1.100 2.200 2 2.300C10.700 8.500 10.300 5.500 12.300 2.500z"/>',star:'<path d="m12 2.800 2.800 5.900 6.400.9-4.600 4.500 1.100 6.400L12 17.400l-5.700 3.100 1.100-6.400L2.800 9.600l6.400-.9z"/>'};
+const ico=(n,f)=>`<svg class="i${f?' f':''}" viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
+// кольцо: pct 0..100, радиус r, толщина w
+const ring=(c,r,w,pct,col)=>`<circle class="track" cx="${c}" cy="${c}" r="${r}" stroke="${col}" stroke-width="${w}"/>${pct>0?`<circle class="ring" pathLength="100" cx="${c}" cy="${c}" r="${r}" stroke="${col}" stroke-width="${w}" stroke-dashoffset="${100-Math.min(100,pct)}"/>`:''}`;
+// ---------- анимации (Web Animations). При «Уменьшении движения» в системе отключаются
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const OUT='cubic-bezier(.22,1,.36,1)',SPR='cubic-bezier(.34,1.4,.5,1)';
+const anim=(el,k,o)=>{if(!el||RM.matches||!el.animate)return;el.animate(k,{duration:500,easing:OUT,...o})};
+// копия элемента, которая доигрывает уход, пока под ней уже новое состояние
+function ghost(el,k,o){if(!el||RM.matches)return;const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.removeAttribute('id');$$('[id]',g).forEach(x=>x.removeAttribute('id'));$$('.cf',g).forEach(x=>x.remove());g.classList.add('ghost');g.setAttribute('aria-hidden','true');g.inert=true;
+ g.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:30;transform:none;right:auto;bottom:auto`;document.body.appendChild(g);
+ const d=(o&&o.duration)||450;g.animate(k,{duration:d,easing:OUT,fill:'forwards',...o});setTimeout(()=>g.remove(),d)}
+function enter(el){if(!el)return;clearTimeout(el._t);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');el._t=setTimeout(()=>el.classList.remove('enter'),1100)}
+function count(el,from,to,f=x=>x){if(!el)return;if(RM.matches||from==to||document.hidden){el.textContent=f(to);return}const t0=performance.now(),id=el._c=(el._c||0)+1;const step=t=>{if(el._c!=id)return;const p=Math.min(1,Math.max(0,(t-t0)/900)),e=1-Math.pow(1-p,4);el.textContent=f(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// кольца рисуем покадрово: анимация stroke-dashoffset через CSS/WAAPI местами не перерисовывалась
+function drawRing(c,delay){if(RM.matches||document.hidden)return;const end=+c.getAttribute('stroke-dashoffset'),set=v=>c.setAttribute('stroke-dashoffset',v),t0=performance.now()+delay;c.style.opacity=0;let fin=false;
+ const step=t=>{if(fin)return;const p=(t-t0)/1300;if(p>=0){c.style.opacity='';set(100-(100-end)*(1-Math.pow(1-Math.min(1,p),4)))}if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+ setTimeout(()=>{fin=true;c.style.opacity='';set(end)},delay+1350)}
+const drawRings=root=>{$$('.ring',root).forEach((c,i)=>drawRing(c,120+i*90));$$('.bar i,.ubar i',root).forEach(b=>anim(b,[{width:0},{width:b.style.width}],{duration:1000,delay:150,fill:'backwards'}))};
+const confetti=function(w=$("#lesson")){if(RM.matches)return;const _=0,C=['#ff375f','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2'];for(let i=0;i<60;i++){const s=document.createElement('span');s.className='cf';s.style.cssText=`left:${Math.random()*100}%;background:${pick(C)};--dx:${Math.random()*160-80}px;--rot:${Math.random()*900-450}deg;animation-delay:${.25+Math.random()*.9}s`;w.appendChild(s);setTimeout(()=>s.remove(),4200)}};
